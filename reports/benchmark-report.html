@@ -1,46 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AGYCraft Engineering Benchmark Report -- Gemini 4 Hydrogen</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGYCraft Empirical Benchmark Report -- Gemini 4 Hydrogen</title>
   <style>
+    @font-face { font-family: 'Archivo'; src: url('./fonts/archivo-latin.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+    @font-face { font-family: 'Public Sans'; src: url('./fonts/public-sans-latin.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+    @font-face { font-family: 'JetBrains Mono'; src: url('./fonts/jetbrains-mono-latin.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+
     :root {
-      --bg: #f8f7f4;
-      --surface: #ffffff;
-      --ink: #111827;
-      --muted: #4b5563;
-      --border: #e5e7eb;
-      --accent: #0f766e;
-      --accent-soft: #ecfdf5;
-      --slate-bar: #94a3b8;
-      --amber-bar: #b45309;
+      --paper: #F3F5F4;
+      --sheet: #FFFFFF;
+      --ink: #111312;
+      --muted: #454A48;
+      --rule: #CFD5D2;
+      --rule-strong: #111312;
+      --accent: #C83E1B;
+      --forest: #0B5D46;
+      --stone: #7A827E;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    ::selection { background: #B83B1D; color: #FCFBF8; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--paper);
       color: var(--ink);
       line-height: 1.55;
       font-size: 14px;
       padding: 36px 24px;
+      font-variant-numeric: tabular-nums;
     }
 
     .page {
-      max-width: 940px;
+      max-width: 960px;
       margin: 0 auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 44px 48px;
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      padding: 46px 52px;
     }
 
     header {
-      border-bottom: 2px solid var(--ink);
+      border-bottom: 2px solid var(--rule-strong);
       padding-bottom: 20px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
@@ -48,128 +53,119 @@
       flex-wrap: wrap;
     }
 
-    .brand-tag {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-
     h1 {
-      font-size: 28px;
+      font-family: 'Archivo', sans-serif;
+      font-size: 32px;
       font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      max-width: 620px;
     }
 
     .subtitle {
       color: var(--muted);
-      margin-top: 6px;
+      margin-top: 8px;
       font-size: 14px;
-      max-width: 620px;
+      max-width: 64ch;
     }
 
     .meta-block {
       text-align: right;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
       color: var(--muted);
+      line-height: 1.55;
     }
 
     .meta-block strong {
       color: var(--ink);
       display: block;
-      font-size: 13px;
     }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 30px;
+    .note-band {
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      background: #F7F9F8;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      font-size: 13.5px;
+      color: #242927;
     }
 
-    .kpi {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px 16px;
-      background: #fcfcfd;
-    }
-
-    .kpi-label {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-    }
-
-    .kpi-value {
-      font-size: 22px;
-      font-weight: 800;
+    .note-band strong {
       color: var(--ink);
-      margin-top: 4px;
     }
 
-    .kpi-value.accent { color: var(--accent); }
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
 
-    .kpi-note {
+    .filter-btn {
+      font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
+      padding: 7px 14px;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      cursor: pointer;
+    }
+
+    .filter-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--sheet);
+      border-color: var(--ink);
     }
 
     section {
-      margin-bottom: 30px;
+      margin-bottom: 32px;
       break-inside: avoid;
     }
 
+    section[hidden] {
+      display: none;
+    }
+
     h2 {
-      font-size: 17px;
+      font-family: 'Archivo', sans-serif;
+      font-size: 18px;
       font-weight: 700;
       margin-bottom: 10px;
       padding-bottom: 6px;
-      border-bottom: 1px solid var(--border);
-      letter-spacing: -0.01em;
+      border-bottom: 1px solid var(--rule);
+      letter-spacing: -0.015em;
     }
 
     p {
       margin-bottom: 12px;
-      color: #1f2937;
-    }
-
-    .callout {
-      background: var(--accent-soft);
-      border-left: 4px solid var(--accent);
-      padding: 14px 18px;
-      border-radius: 4px;
-      margin-bottom: 24px;
-    }
-
-    .callout strong {
-      display: block;
-      font-size: 13px;
-      margin-bottom: 4px;
-      color: #064e3b;
+      max-width: 72ch;
+      color: #2A2925;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 10px;
+      margin-top: 12px;
       font-size: 13px;
     }
 
     th, td {
       text-align: left;
       padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--rule);
       vertical-align: top;
     }
 
     th {
-      background: #f9fafb;
+      background: #F3F5F4;
+      font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
       font-size: 12px;
       text-transform: uppercase;
@@ -178,36 +174,34 @@
     }
 
     tr.highlight td {
-      background: #f0fdfa;
+      background: #FDF2EF;
       font-weight: 600;
     }
 
     code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
-      background: #f3f4f6;
+      background: #EBEEEC;
       padding: 1px 5px;
-      border-radius: 4px;
     }
 
-    .chart-box {
-      border: 1px solid var(--border);
-      border-radius: 8px;
+    .figure-frame {
+      border: 1px solid var(--rule);
+      background: var(--paper);
       padding: 18px 20px;
-      margin-top: 14px;
-      background: #ffffff;
+      margin-top: 16px;
     }
 
-    .chart-title {
-      font-size: 13px;
-      font-weight: 700;
+    .figure-caption {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
       margin-bottom: 12px;
-      color: var(--ink);
     }
 
     .bar-row {
       display: grid;
-      grid-template-columns: 185px 1fr 110px;
+      grid-template-columns: 185px 1fr 126px;
       align-items: center;
       gap: 12px;
       margin-bottom: 9px;
@@ -215,56 +209,55 @@
     }
 
     .bar-track {
-      height: 16px;
-      background: #f1f5f9;
-      border-radius: 4px;
-      overflow: hidden;
+      height: 14px;
+      background: #E6E9E7;
+      border: 1px solid #CFD5D2;
     }
 
     .bar-fill {
       height: 100%;
-      border-radius: 4px;
     }
 
-    .bar-fill.base { background: var(--slate-bar); }
-    .bar-fill.teal { background: var(--accent); }
-    .bar-fill.ink { background: #1e293b; }
-    .bar-fill.amber { background: var(--amber-bar); }
+    .bar-fill.base { background: var(--stone); }
+    .bar-fill.agy { background: var(--accent); }
+    .bar-fill.ink { background: var(--ink); }
+    .bar-fill.forest { background: var(--forest); }
 
     .two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 18px;
+      gap: 20px;
     }
 
-    .card {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 16px;
-      background: #fcfcfd;
+    .ledger-note {
+      border-top: 2px solid var(--ink);
+      background: var(--paper);
+      padding: 14px 16px;
     }
 
-    .card h3 {
+    .ledger-note h3 {
+      font-family: 'Archivo', sans-serif;
       font-size: 14px;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
-    .card ul {
+    .ledger-note ul {
       padding-left: 18px;
-      color: #374151;
+      color: #2A2925;
       font-size: 13px;
     }
 
-    .card li { margin-bottom: 4px; }
+    .ledger-note li { margin-bottom: 5px; }
 
     footer {
       margin-top: 28px;
       padding-top: 16px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--rule);
       display: flex;
       justify-content: space-between;
-      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
       color: var(--muted);
     }
 
@@ -276,62 +269,45 @@
     @media print {
       body { background: #ffffff; padding: 0; }
       .page { border: none; padding: 0; max-width: 100%; }
+      .toolbar { display: none; }
+      section[hidden] { display: block !important; }
     }
 
     @media (max-width: 720px) {
-      .kpi-grid, .two-col { grid-template-columns: 1fr 1fr; }
-      .bar-row { grid-template-columns: 120px 1fr 80px; }
+      .two-col { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 120px 1fr 90px; }
       .page { padding: 24px 20px; }
     }
   </style>
 </head>
 <body>
-  <div class="page">
+  <main class="page">
     <header>
       <div>
-        <div class="brand-tag">AGYCraft Empirical Report · v1.0</div>
-        <h1>Harness Engineering for Gemini 4 Hydrogen</h1>
-        <p class="subtitle">Blind multi-arm benchmarks comparing Baseline prompting, Compact Frontier rules, Full Stack v1, and Profile-Isolated AGYCraft workflows inside Google Antigravity.</p>
+        <h1>AGYCraft Empirical Benchmark Report (v1.0)</h1>
+        <p class="subtitle">Controlled blind evaluation of Baseline prompting, Compact frontier rules, Legacy verification stacks, and Profile-Isolated AGYCraft workflows on free-tier Gemini 4 Hydrogen.</p>
       </div>
       <div class="meta-block">
-        <strong>Author: Krishnan Madhuratnam</strong>
-        <span>github.com/init-krish/agycraft</span><br>
-        <span>Model: Gemini 4 Hydrogen (Free Tier)</span><br>
-        <span>Verified: December 10, 2026</span>
+        <strong>Krishnan Madhuratnam</strong>
+        <span>github.com/init-krish/agycraft</span>
+        <span>Target: Gemini 4 Hydrogen</span>
+        <span>December 10, 2026</span>
       </div>
     </header>
 
-    <div class="callout">
-      <strong>Founder Context and Methodological Honesty</strong>
-      Built after migrating from paid frontier models (Opus 5.5 and Sonnet 5.5) onto free-tier Gemini 4 Hydrogen. AGYCraft does not claim that prompting alone replaces higher-parameter models on open-ended synthesis; it measures how isolated workflows, executable verification, and explicit ambiguity gates close everyday reliability and UI contrast defects while cutting token bloat.
+    <div class="note-band">
+      <strong>Scope and Methodological Honesty:</strong> Built after moving from paid frontier models (Opus 5.5 and Sonnet 5.5) onto free-tier Gemini 4 Hydrogen in Google Antigravity. AGYCraft measures how isolated rule profiles, explicit ambiguity resolution, and executable verification narrow routine coding and UI defects without asserting open-ended parity with larger paid models.
     </div>
 
-    <div class="kpi-grid">
-      <div class="kpi">
-        <div class="kpi-label">Scenario 1 Best</div>
-        <div class="kpi-value">21 / 22</div>
-        <div class="kpi-note">Arm B (585 LOC)</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">AGYCraft Coding</div>
-        <div class="kpi-value accent">20 / 22</div>
-        <div class="kpi-note">403 LOC (-31% vs Arm B)</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">UI Static Audit</div>
-        <div class="kpi-value accent">0 Findings</div>
-        <div class="kpi-note">H2 vs 3 defects in H1</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Profile Token Cut</div>
-        <div class="kpi-value accent">~68% Less</div>
-        <div class="kpi-note">33 KB Coding vs 106 KB Hybrid</div>
-      </div>
+    <div class="toolbar" role="group" aria-label="Filter report sections">
+      <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All Sections</button>
+      <button class="filter-btn" type="button" data-filter="s1" aria-pressed="false">Scenario 1 · Coding</button>
+      <button class="filter-btn" type="button" data-filter="s3" aria-pressed="false">Scenario 3 · Hybrid UI</button>
     </div>
 
-    <section>
-      <h2>1. Scenario 1: Concurrent Engine and Fault Tolerance (22 Blind Tests)</h2>
-      <p>Each arm independently implemented a zero-dependency ES module exposing <code>TokenBucketLimiter</code>, <code>CircuitBreaker</code>, <code>CircuitOpenError</code>, and <code>IdempotentExecutor</code> tested against clock regression, epoch isolation, synchronous throw non-poisoning, and tight LRU bounds.</p>
+    <section data-section="s1">
+      <h2>Scenario 1: Concurrent Engine and Fault Tolerance (22 Blind Tests)</h2>
+      <p>Five isolated runs implemented a zero-dependency ES module exposing <code>TokenBucketLimiter</code>, <code>CircuitBreaker</code>, <code>CircuitOpenError</code>, and <code>IdempotentExecutor</code> under clock regression, epoch isolation, synchronous throw recovery, and tight LRU capacity limits.</p>
       <table>
         <thead>
           <tr>
@@ -339,8 +315,8 @@
             <th>Configuration</th>
             <th>Blind Score</th>
             <th>Engine LOC</th>
-            <th>Transcript Bytes</th>
-            <th>Failed Assertions</th>
+            <th>Trace Size</th>
+            <th>Observed Failures</th>
           </tr>
         </thead>
         <tbody>
@@ -350,15 +326,15 @@
             <td><code>18 / 22</code></td>
             <td>382</td>
             <td>24,226 B</td>
-            <td><code>04</code> input validation, <code>14</code> keys, <code>21</code> maxEntries=1 live key, <code>22</code> clock read</td>
+            <td><code>04</code> input guards, <code>14</code> key validation, <code>21</code> maxEntries=1 live key, <code>22</code> clock read</td>
           </tr>
           <tr>
             <td><strong>Arm C</strong></td>
-            <td>Distilled Compact Prompt</td>
+            <td>Compact System Prompt</td>
             <td><code>19 / 22</code></td>
             <td>469</td>
             <td>33,983 B</td>
-            <td><code>14</code> keys, <code>21</code> maxEntries=1 eviction, <code>22</code> clock read</td>
+            <td><code>14</code> key validation, <code>21</code> maxEntries=1 eviction, <code>22</code> clock read</td>
           </tr>
           <tr>
             <td><strong>Arm D</strong></td>
@@ -374,52 +350,52 @@
             <td><code>20 / 22</code></td>
             <td>403</td>
             <td>33,302 B</td>
-            <td><code>14</code> intentional <code>ttlMs=0</code> policy in SPEC.md, <code>22</code> clock read (fixed <code>21</code>!)</td>
+            <td><code>14</code> explicit <code>ttlMs=0</code> SPEC policy, <code>22</code> clock read (fixed <code>21</code>)</td>
           </tr>
           <tr>
             <td><strong>Arm B</strong></td>
-            <td>Full Stack v1</td>
+            <td>Full Legacy Stack v1</td>
             <td><code>21 / 22</code></td>
             <td>585</td>
             <td>28,932 B</td>
-            <td><code>22</code> constructor clock sample (only test missed across all 5 arms)</td>
+            <td><code>22</code> constructor clock read (shared across all 5 arms)</td>
           </tr>
         </tbody>
       </table>
 
-      <div class="chart-box">
-        <div class="chart-title">Scenario 1 Comparison: Implementation Conciseness (LOC) vs Transcript Footprint</div>
+      <div class="figure-frame">
+        <div class="figure-caption">Figure A · Implementation Length (LOC vs 585 maximum) and Trace Bytes Across Scenario 1 Arms</div>
         <div class="bar-row">
-          <span>Arm A (Baseline · 18/22)</span>
-          <div class="bar-track"><div class="bar-fill base" style="width: 65%"></div></div>
-          <span>382 LOC · 24 KB</span>
+          <span>Arm A · Baseline (18/22)</span>
+          <div class="bar-track"><div class="bar-fill base" style="width: 65.3%"></div></div>
+          <span>382 LOC · 24.2 KB</span>
         </div>
         <div class="bar-row">
-          <span>Arm E (AGYCraft · 20/22)</span>
-          <div class="bar-track"><div class="bar-fill teal" style="width: 69%"></div></div>
-          <span>403 LOC · 33 KB</span>
+          <span>Arm E · AGYCraft (20/22)</span>
+          <div class="bar-track"><div class="bar-fill agy" style="width: 68.9%"></div></div>
+          <span>403 LOC · 33.3 KB</span>
         </div>
         <div class="bar-row">
-          <span>Arm D (Combined · 20/22)</span>
-          <div class="bar-track"><div class="bar-fill amber" style="width: 69%"></div></div>
-          <span>405 LOC · 47 KB</span>
+          <span>Arm D · Combined (20/22)</span>
+          <div class="bar-track"><div class="bar-fill ink" style="width: 69.2%"></div></div>
+          <span>405 LOC · 46.9 KB</span>
         </div>
         <div class="bar-row">
-          <span>Arm C (Prompt Only · 19/22)</span>
-          <div class="bar-track"><div class="bar-fill base" style="width: 80%"></div></div>
-          <span>469 LOC · 34 KB</span>
+          <span>Arm C · Prompt (19/22)</span>
+          <div class="bar-track"><div class="bar-fill base" style="width: 80.2%"></div></div>
+          <span>469 LOC · 34.0 KB</span>
         </div>
         <div class="bar-row">
-          <span>Arm B (Legacy Stack · 21/22)</span>
-          <div class="bar-track"><div class="bar-fill ink" style="width: 100%"></div></div>
-          <span>585 LOC · 29 KB</span>
+          <span>Arm B · Legacy v1 (21/22)</span>
+          <div class="bar-track"><div class="bar-fill forest" style="width: 100%"></div></div>
+          <span>585 LOC · 28.9 KB</span>
         </div>
       </div>
     </section>
 
-    <section>
-      <h2>2. Scenario 3: Hybrid Full-Stack Dispatcher and Interactive UI</h2>
-      <p>Compared UI-only tooling (<code>H1</code>) against the full three-phase Hybrid harness (<code>H2</code>) across both a 12-test backend engine suite and automated visual/accessibility inspection at <code>1440x900</code> and <code>390x844</code>.</p>
+    <section data-section="s3">
+      <h2>Scenario 3: Hybrid Full-Stack Dispatcher and Interactive UI</h2>
+      <p>Compared UI tooling alone (<code>H1</code>) against the three-phase Hybrid harness (<code>H2</code>) across a 12-test engine suite, static accessibility/typography inspection, and headless browser captures at <code>1440x900</code> and <code>390x844</code>.</p>
       <table>
         <thead>
           <tr>
@@ -427,7 +403,7 @@
             <th>Engine Tests</th>
             <th>Static UI Findings</th>
             <th>Viewport QA (1440px / 390px)</th>
-            <th>Transcript Bytes</th>
+            <th>Trace Size</th>
           </tr>
         </thead>
         <tbody>
@@ -435,50 +411,61 @@
             <td><strong>H1 (UI Stack Only)</strong></td>
             <td><code>11 / 12</code> (failed clock check <code>11</code>)</td>
             <td><code>3</code> defects (<code>2.4:1</code> &amp; <code>4.4:1</code> contrast, generic font)</td>
-            <td>0 console/HTTP/overflow errors</td>
+            <td>0 console, HTTP, or overflow errors</td>
             <td>56,858 B</td>
           </tr>
           <tr class="highlight">
             <td><strong>H2 (AGYCraft Hybrid)</strong></td>
-            <td><code>9 / 12</code> (<code>rateLimitMode: 'drop'</code> spec choice)</td>
+            <td><code>9 / 12</code> (locked <code>rateLimitMode: 'drop'</code> in SPEC)</td>
             <td><strong><code>0</code> defects</strong></td>
-            <td>0 console/HTTP/overflow errors</td>
+            <td>0 console, HTTP, or overflow errors</td>
             <td>105,946 B</td>
           </tr>
         </tbody>
       </table>
     </section>
 
-    <section>
-      <h2>3. Key Architectural Conclusions</h2>
+    <section data-section="summary">
+      <h2>Architectural Findings and Reproduction</h2>
       <div class="two-col">
-        <div class="card">
-          <h3>Why Isolated Profiles Win</h3>
+        <div class="ledger-note">
+          <h3>Context Isolation Saves Tokens</h3>
           <ul>
-            <li>Running dedicated Coding rules keeps transcripts at <strong>33.3 KB</strong> compared to <strong>105.9 KB</strong> when full UI pipelines remain active.</li>
-            <li>Keeping Antigravity skill payloads modular (&lt;24 KB per <code>SKILL.md</code>) avoids silent platform truncation.</li>
-            <li>Separating backend engine logic from DOM layers isolates unit failures cleanly from layout QA.</li>
+            <li>Coding traces stayed at <strong>33.3 KB</strong> compared to <strong>105.9 KB</strong> when full hybrid UI instructions remained active (a <strong>68.6% reduction</strong>).</li>
+            <li>Keeping every modular <code>SKILL.md</code> strictly under Antigravity's <code>24,000</code>-byte loader ceiling prevents silent truncation.</li>
           </ul>
         </div>
-        <div class="card">
-          <h3>Why Policy Gates Matter Most</h3>
+        <div class="ledger-note">
+          <h3>Contract Discipline Beats Guessing</h3>
           <ul>
-            <li>In both Arm E (<code>ttlMs = 0</code>) and Hybrid H2 (<code>drop</code> vs <code>defer</code>), strict <code>SPEC.md</code> gates exposed unstated product assumptions before code shipped.</li>
-            <li>Static design audits eliminated contrast failures (<code>2.4:1</code> -&gt; <code>&gt;=4.5:1</code>) objectively rather than relying on visual guesswork.</li>
+            <li>In Arm E (<code>ttlMs = 0</code>) and Hybrid H2 (<code>drop</code> vs <code>defer</code>), upfront specification surfaced implicit defaults before deployment.</li>
+            <li>Reproduce all assertions locally anytime via <code>npm test &amp;&amp; npm run bench</code>.</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section>
-      <h2>4. Reproducibility and Native Deployment</h2>
-      <p>Repository structure supports native Antigravity plugin installation (<code>agy plugin validate --strict</code> passes with zero warnings), universal skill loading (<code>npx skills add init-krish/agycraft</code>), and local reproducible benchmarks (<code>npm run bench</code>). All live visual comparisons remain deployed at <code>pulsegrid-ui-comparison.vercel.app</code> and <code>paperdrop-ui-comparison.vercel.app</code>.</p>
-    </section>
-
     <footer>
-      <span>AGYCraft Open-Source Benchmark Report · MIT License</span>
+      <span>AGYCraft Benchmark Ledger · MIT License</span>
       <span>github.com/init-krish/agycraft</span>
     </footer>
-  </div>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const sections = document.querySelectorAll('section[data-section]');
+    for (const btn of buttons) {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.filter;
+        for (const b of buttons) {
+          b.setAttribute('aria-pressed', String(b === btn));
+        }
+        for (const sec of sections) {
+          const name = sec.dataset.section;
+          sec.hidden = key !== 'all' && name !== key && name !== 'summary';
+        }
+      });
+    }
+  </script>
 </body>
 </html>

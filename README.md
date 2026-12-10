@@ -1,13 +1,13 @@
 <p align="center">
-  <img src="./assets/banner.svg" alt="AGYCraft -- Profile-Isolated Engineering Harness for Gemini 4 Hydrogen" width="100%" />
+  <img src="./assets/banner.png" alt="AGYCraft -- Profile-Isolated Engineering Harness for Gemini 4 Hydrogen" width="100%" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/init-krish/agycraft/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/init-krish/agycraft/ci.yml?branch=main&style=flat-square&label=CI%20%26%20Benchmarks&color=0F766E" alt="CI Status" /></a>
-  <a href="https://github.com/init-krish/agycraft/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-0F172A?style=flat-square" alt="MIT License" /></a>
-  <img src="https://img.shields.io/badge/Node-%3E%3D20-0F172A?style=flat-square" alt="Node 20+" />
-  <img src="https://img.shields.io/badge/Target-Gemini%204%20Hydrogen-14B8A6?style=flat-square" alt="Gemini 4 Hydrogen" />
-  <img src="https://img.shields.io/badge/agy%20plugin%20validate-0%20warnings-0F766E?style=flat-square" alt="Antigravity Plugin Validated" />
+  <a href="https://github.com/init-krish/agycraft/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/init-krish/agycraft/ci.yml?branch=main&style=flat-square&label=CI%20%26%20Benchmarks&color=0B5D46" alt="CI Status" /></a>
+  <a href="https://github.com/init-krish/agycraft/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-111312?style=flat-square" alt="MIT License" /></a>
+  <img src="https://img.shields.io/badge/Node-%3E%3D20-111312?style=flat-square" alt="Node 20+" />
+  <img src="https://img.shields.io/badge/Target-Gemini%204%20Hydrogen-C83E1B?style=flat-square" alt="Gemini 4 Hydrogen" />
+  <img src="https://img.shields.io/badge/agy%20plugin%20validate-0%20warnings-0B5D46?style=flat-square" alt="Antigravity Plugin Validated" />
 </p>
 
 <p align="center">
@@ -84,7 +84,7 @@ flowchart LR
 Every benchmark file and assertion suite lives in [`benchmarks/suites/`](./benchmarks/suites) and runs automatically on every push via [GitHub Actions CI](./.github/workflows/ci.yml). No synthetic wins and no omitted failures.
 
 <p align="center">
-  <img src="./assets/benchmark-chart.svg" alt="AGYCraft Empirical Comparison across Scenario 1 and Context Footprint" width="100%" />
+  <img src="./assets/benchmark-chart.png" alt="AGYCraft Empirical Comparison across Scenario 1 and Context Footprint" width="100%" />
 </p>
 
 ### Scenario 1: Concurrent Engine and Fault Tolerance (`22` Blind Adversarial Tests)
