@@ -15,6 +15,7 @@
   <a href="./GUIDE.md">User Guide</a> ·
   <a href="#switching-modes--turning-skills-onoff">Mode & Toggle Guide</a> ·
   <a href="#empirical-benchmarks">Benchmarks</a> ·
+  <a href="./docs/POSTMORTEM.md">Engineering Postmortem</a> ·
   <a href="./reports/AGYCraft-Benchmark-Report.pdf">PDF Report</a> ·
   <a href="https://init-krish.github.io/agycraft/">Live HTML Report</a>
 </p>
@@ -88,7 +89,7 @@ Stacking every coding and design instruction unconditionally wastes context budg
 
 ## Empirical Benchmarks
 
-Every benchmark artifact and assertion script lives inside [`benchmarks/suites/`](./benchmarks/suites) and runs on Node `20`, `22`, and `24` via [GitHub Actions CI](./.github/workflows/ci.yml). No synthetic wins and no omitted failures.
+Every benchmark artifact and assertion script lives inside [`benchmarks/suites/`](./benchmarks/suites) and runs on Node `20`, `22`, and `24` via [GitHub Actions CI](./.github/workflows/ci.yml). No synthetic wins and no omitted failures. See also **[docs/POSTMORTEM.md](./docs/POSTMORTEM.md)** for the unfiltered `v1.3 -> v1.6` engineering postmortem across Scenarios 4–7.
 
 <p align="center">
   <img src="./assets/benchmark-chart.png" alt="AGYCraft Empirical Comparison across Scenario 1 and Context Footprint" width="100%" />
