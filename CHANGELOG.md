@@ -2,6 +2,12 @@
 
 All notable releases and empirical benchmark milestones for AGYCraft are documented here.
 
+## [1.1.4] - 2026-12-10
+
+### Improved
+- Closed the Hybrid Mode skill gap: `hybrid-mode/SKILL.md` and `AGENTS.md` now orchestrate the **full `coding-mode` stack** during Phase 2 (engine thinking, parity, TDD) and the **full `ui-mode` stack** during Phase 3 (`modern-web-guidance`, `impeccable detect --json` fallback lookup, `linear()` compositor motion, and 1440px/390px visual QA) with a Phase 4 cross-seam engine test re-run.
+- Enriched `ui-mode/SKILL.md` with the complete zero-template visual craft floor and static detector path resolution.
+
 ## [1.1.3] - 2026-12-10
 
 ### Improved

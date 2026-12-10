@@ -65,7 +65,7 @@ Once installed, **one single plugin toggle (`AGYCraft`)** lives in Antigravity *
 | :--- | :--- | :--- | :--- |
 | **Coding Mode** | `Coding mode:` or `Switch to coding mode` | Strictly `coding-mode` (`SPEC.md` gate, parity, Red-Green TDD) | `Switch to coding mode: build an idempotent webhook retry worker.` |
 | **GUI / UI Mode** | `GUI mode:` or `Switch to UI mode` | Strictly `ui-mode` (web standards, >=4.5:1 contrast, motion, pixel QA) | `Switch to GUI mode: redesign this billing page cleanly.` |
-| **Hybrid Mode** | `Hybrid mode:` or `Turn on hybrid mode` | Strictly `hybrid-mode` (engine seam -> TDD -> visual QA) | `Turn on hybrid mode: build a queue monitor with a tested JS engine.` |
+| **Hybrid Mode** | `Hybrid mode:` or `Turn on hybrid mode` | Orchestrates **full `coding-mode` + full `ui-mode`** across 4 strict phases (`SPEC.md` -> TDD -> static & pixel QA -> final re-test) | `Turn on hybrid mode: build a queue monitor with a tested JS engine.` |
 | **Normal (Off)** | `Normal mode:` or `Turn off craft skills` | **Zero AGYCraft skills** (default Hydrogen speed) | `Turn off craft skills and explain CSS stacking contexts quickly.` |
 | **Auto (Default)** | `Auto mode:` *(or omit any mode prefix)* | Hydrogen inspects your prompt and turns ON only 1 matching skill | `Build a CLI rate limiter` *(Hydrogen auto-picks Coding Mode)* |
 

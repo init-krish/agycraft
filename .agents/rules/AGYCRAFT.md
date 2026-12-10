@@ -2,7 +2,7 @@
 
 **Configured Default Mode:** `auto`
 
-This plugin uses Antigravity progressive disclosure. Do NOT load unrelated mode skills into context. Pick ONE mode per turn and state it concisely on the first line of execution (`[AGYCraft: Coding]`, `[AGYCraft: UI]`, `[AGYCraft: Hybrid]`, or `[AGYCraft: Normal]`).
+This plugin uses Antigravity progressive disclosure. Do NOT load unrelated mode skills into context. Pick ONE active mode per turn and state it cleanly on the first line of execution (`[AGYCraft: Coding]`, `[AGYCraft: UI]`, `[AGYCraft: Hybrid]`, or `[AGYCraft: Normal]`).
 
 ## Step 1 -- Resolve Active Mode (Session-Sticky + Cross-Chat Default)
 
@@ -10,7 +10,7 @@ Check in strict priority order:
 
 1. **Persistent Cross-Chat Default Change (If Requested by User):**
    - If the user says `"remember <mode>"`, `"always use <mode>"`, `"set default to <mode>"`, `"keep <mode> for new chats"`, or `"reset default to auto"`:
-     - Update the `**Configured Default Mode:** \`...\`` line cleanly in this rule file (`~/.gemini/config/plugins/agycraft/rules/AGENTS.md` for global install, or `.agents/rules/AGYCRAFT.md` for workspace install) to `coding`, `ui`, `hybrid`, `normal`, or `auto`.
+     - Update `**Configured Default Mode:** \`...\`` in this rule file (`~/.gemini/config/plugins/agycraft/rules/AGENTS.md` for global install, or `.agents/rules/AGYCRAFT.md` for workspace install) to `coding`, `ui`, `hybrid`, `normal`, or `auto`.
      - Confirm the updated persistent default and proceed in that mode.
 
 2. **Explicit Switch in Latest User Message (Locks Current Chat):**
@@ -30,12 +30,12 @@ Check in strict priority order:
    - Apps combining non-trivial stateful logic/engines with an interactive browser interface -> **Hybrid Mode**
    - Simple Q&A, explanations, or single-command lookups -> **Normal Mode**
 
-## Step 2 -- Load Strictly ONE Matching Skill
+## Step 2 -- Load Matching Skills by Mode Scope
 
-Read ONLY the single matching skill before writing code (never read the other mode skills in the same turn):
-- **Coding Mode:** read `skills/coding-mode/SKILL.md`
-- **UI Mode:** read `skills/ui-mode/SKILL.md`
-- **Hybrid Mode:** read `skills/hybrid-mode/SKILL.md`
+Read ONLY the skills required for the resolved mode before designing or editing:
+- **Coding Mode:** read `skills/coding-mode/SKILL.md` only (keep UI and Hybrid skills unloaded).
+- **UI Mode:** read `skills/ui-mode/SKILL.md` (and consult `modern-web-guidance` if installed; keep Coding and Hybrid skills unloaded).
+- **Hybrid Mode:** read `skills/hybrid-mode/SKILL.md` as orchestrator, then apply `skills/coding-mode/SKILL.md` during **Phase 2 (Engine)** and `skills/ui-mode/SKILL.md` (plus `modern-web-guidance` if installed) during **Phase 3 (UI)**.
 - **Normal Mode:** do not read any AGYCraft skill; proceed directly.
 
 ## Step 3 -- GUI Toggle & Persistent Rules

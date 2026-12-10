@@ -1,8 +1,8 @@
 {
   "name": "agycraft",
   "displayName": "AGYCraft",
-  "version": "1.1.3",
-  "description": "Progressive-disclosure engineering harness for Gemini 4 Hydrogen in Google Antigravity. Automatically switches between Pure Coding, Pure UI, Hybrid Full-Stack, and Normal workflows cleanly in chat without wasting context tokens.",
+  "version": "1.1.4",
+  "description": "Progressive-disclosure engineering harness for Gemini 4 Hydrogen in Google Antigravity. Orchestrates full Pure Coding, full Pure UI, and combined Hybrid Full-Stack workflows with sticky cross-chat mode memory.",
   "logo": "assets/logo.svg",
   "author": {
     "name": "Krishnan Madhuratnam",
