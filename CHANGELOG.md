@@ -2,6 +2,12 @@
 
 All notable releases and empirical benchmark milestones for AGYCraft are documented here.
 
+## [1.3.0] - 2026-12-10
+
+### Added
+- **Anti-Sycophancy & Decision-Making Tree Architecture (`decision-tree-brainstorm.md`):** Before coding or styling, Hydrogen inspects workspace `VISION.md` / `RULES.md` / project index, challenges impractical premises directly, runs bounded brainstorming comparing concrete options, and locks choices via `ask_question`.
+- **Decoupled Generator-vs-Critic Visual Gate (`unslop-critique.md` + Staging Verification):** Added dual UI validation against both `VISION.md`/`DESIGN.md` alignment and the 7-Pass Pixel Redline on staged URLs before finishing, mirroring coding's Cold Goldfish decoupled review.
+
 ## [1.2.0] - 2026-12-10
 
 ### Added

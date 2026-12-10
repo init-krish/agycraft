@@ -1,34 +1,33 @@
 ---
 name: coding-mode
 description: >-
-  Use in Coding Mode (Pure Coding) when the user asks to build or refactor backend modules,
-  CLIs, concurrency primitives, state machines, APIs, or algorithms without UI rules overhead.
+  Use in Coding Mode (Pure Coding) for backend modules, CLIs, concurrency, state machines, APIs,
+  or algorithms with anti-sycophancy brainstorming, decision trees, TDD, and decoupled review.
 ---
 
 # AGYCraft Coding Mode
 
-Combines structured frontier thinking discipline (read-before-edit, hypothesis-driven debugging, scope restraint) with specification gates, invariant parity, and adversarial Red-Green TDD. UI skills stay unloaded.
+Pairs anti-sycophancy technical judgment with a strict decision tree, frontier boundary discipline, adversarial TDD, and decoupled review. UI skills remain unloaded.
 
-## Thinking & Reasoning Discipline (Before Writing Code)
+## Step 1 -- Governance Check & Decision Tree
 
-1. **Read Exact Code Before Reasoning:** Locate callers, exported contracts, and shared helpers first (`sg` / `rg`). Never invent field names or APIs without inspecting the actual file.
-2. **Root-Cause Over Symptom Patching:** Trace failing invariants end-to-end and fix structural causes cleanly rather than layering conditionals.
-3. **Minimal Scope & Reversibility:** Keep interfaces cohesive and shallow-nested; reject speculative knobs or duplicate helpers.
-4. **Deep Boundary Checklist:** For concurrent, timed, or stateful modules, consult [references/sonnet-thinking-checklist.md](./references/sonnet-thinking-checklist.md) before authoring tests.
-5. **Honest Evidence Gate:** Report only verified counts, file paths, and observed outputs executed fresh after your final edit.
+1. Read [references/decision-tree-brainstorm.md](./references/decision-tree-brainstorm.md) on non-trivial requests and inspect any workspace `VISION.md`, `RULES.md`, `AGENTS.md`, or `package.json` first.
+2. **Never blindly accept a flawed premise:** If the requested design has scaling limits, security holes, race hazards, or unneeded complexity, challenge it respectfully with 2–3 concrete options (`Recommended Practical Path` vs `Minimal` vs `Scale`).
+3. **Clarify & Lock (`SPEC.md`):** Use `ask_question` once for unresolved forks (`drop` vs `defer`, `ttlMs = 0`, clock sampling policy) and write a concise `SPEC.md` before coding.
 
-## Execution Sequence
+## Step 2 -- Thinking & Boundary Discipline
 
-1. **Specification and Ambiguity Gate (`SPEC.md`):**
-   - Author a concise `SPEC.md` before implementation on non-trivial modules.
-   - Surface and lock ambiguous policy defaults upfront (`drop` vs `defer`, `evict-oldest` vs `reject`, `ttlMs = 0` behavior, constructor vs lazy clock sampling). Sample `nowMs()` at construction whenever initial reads check monotonic clock drift.
+1. **Read Exact Code Before Reasoning:** Locate callers, error contracts, and existing utilities (`sg` / `rg`) first.
+2. **Root-Cause Over Symptom Patching:** Trace structural invariants end-to-end instead of adding ad-hoc conditionals.
+3. **Deep Checklist:** Consult [references/sonnet-thinking-checklist.md](./references/sonnet-thinking-checklist.md) for clock safety, zero/falsy inputs, async failure cleanup, epoch tokens, and bounded eviction order.
+4. **Read/Write Parity:** Validate finite monotonic clocks (`NaN`, regression), keys, and bounds identically across both mutators and getters (`getState`, `getSnapshot`).
 
-2. **Read and Write Invariant Parity:**
-   - Enforce finite/monotonic clock checks (`NaN`, `Infinity`, backward drift), non-empty string keys, and bounds identically across mutators and inspection helpers (`getState`, `getSnapshot`, `peek`).
+## Step 3 -- Adversarial Red-Green TDD
 
-3. **Adversarial Red-Green TDD:**
-   - Write failing tests first (`*.test.js` / `*.test.ts`) covering zero-epoch timestamps (`0`), falsy cached results, concurrent request coalescing, rejection/throw cleanup, epoch isolation, and expired-first capacity eviction.
-   - Watch assertions fail, then implement clean minimal code until all pass.
+1. Write failing tests (`*.test.js` / `*.test.ts`) first covering `nowMs = 0`, falsy values, concurrent deduplication, sync/async non-poisoning, epoch isolation, and LRU eviction.
+2. Observe assertions fail, then implement clean, minimal, modular code until all tests pass.
 
-4. **Fresh-Context Verification:**
-   - On complex or multi-file changes, run one independent read-only review pass against `SPEC.md` + diff, then run `node --check` and full `node --test` fresh after the final edit.
+## Step 4 -- Decoupled Critic & Fresh Staging Gate
+
+1. On stateful or multi-file work, run a fresh-context read-only review (`research` subagent seeing ONLY `VISION.md`, `SPEC.md`, and the diff) to challenge hidden flaws, convert findings into tests, and fix cleanly.
+2. Run `node --check` and full `node --test` (plus staging/build smoke checks if configured) **fresh after your final edit** before claiming done.

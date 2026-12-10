@@ -323,7 +323,7 @@ async function cmdBench() {
 }
 
 function printHelp() {
-  console.log(`AGYCraft v1.2.0 -- Unified Progressive-Disclosure Harness for Gemini 4 Hydrogen
+  console.log(`AGYCraft v1.3.0 -- Frontier Decision-Tree Harness for Gemini 4 Hydrogen
 
 Usage:
   agycraft init [--mode auto|coding|ui|hybrid|normal] [--local] [--yes]

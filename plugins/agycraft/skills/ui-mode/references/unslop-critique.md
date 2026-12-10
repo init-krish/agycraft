@@ -1,38 +1,33 @@
-# Unslop Visual Critique & Mandatory Remake Loop
+# Decoupled Visual Critique, Vision Gate & Remake Loop
 
-Attribution: Structured layer-by-layer visual critique inspired by `unslop` (Damir Sokolovsky, `@heydamir`, CC-BY-4.0). Read screenshots directly with `read_file` and judge strictly against rendered pixels—never against your CSS intentions.
+Attribution: Structured layer-by-layer visual critique inspired by `unslop` (Damir Sokolovsky, `@heydamir`, CC-BY-4.0) paired with 2026 decoupled generator-vs-critic loop architecture.
 
-## Step 1 -- Capture Real Views
-Capture and visually open at least:
-1. Desktop `1440x900` (`full` + interactive states such as open modal/active tab)
-2. Mobile `390x844` (header/controls + primary data/tab view)
+## Core Rule: Never Grade Your Own CSS Blindly
+Self-critique right after writing styles suffers from confirmation bias. Inspect actual rendered screenshots with a cold rubric (or delegate a fresh read-only `research` critic given ONLY `VISION.md`/`DESIGN.md` + screenshot observations + this rubric).
 
-## Step 2 -- 7-Pass Pixel Redline (Fail Any = Mandatory Remake)
+## Step 1 -- Capture Staged Views
+Render against your live staging server/preview URL (`localhost` or preview link) and capture:
+1. Desktop `1440x900` (full page + interactive modal/tab states + paused vs running controls)
+2. Mobile `390x844` (header controls + stacked data/tab viewport)
 
-Inspect each pass critically on the actual PNG images:
+## Step 2 -- Dual Gate Evaluation (Vision Alignment + 7-Pass Pixel Redline)
 
-1. **Template & Boilerplate Rejection:**
-   - Reject `#f8fafc` slate backgrounds paired with `12px`-rounded white cards + a 4-box KPI row across the top + cobalt `#1e40af` primary buttons unless the user explicitly requested that layout.
-   - Reject dark `#0f172a` / `#111827` cards with purple/cyan glow blobs, eyebrow kickers above headings, single-side colored border strips on rounded boxes, and uniform icon + heading + paragraph card grids.
-2. **Typography & Tabular Discipline:**
-   - Verify non-default curated font pairing (no generic unstyled system sans where an editorial/industrial voice was chosen), crisp scale separation between display title and body labels, and `font-variant-numeric: tabular-nums` on telemetry numbers/clocks.
-3. **Interactive Icon & State Parity:**
-   - Check every toggle control visually: a `"Resume"` action must show a Play icon, `"Pause"` must show Pause bars; `aria-pressed` must match active visual state.
-   - Verify progress bars/meters align flush with their numeric counters (`2/2` = 100% bar without transition lag gaps).
-4. **Control & Modal Geometry:**
-   - Focus rings must sit cleanly around buttons without colliding with parent wrapper borders.
-   - Code/JSON `<pre>` blocks inside modals must have generous bottom padding so closing braces (`}`) never clip against container edges; modal action buttons (`Close`, `Copy`) must share a consistent control grammar.
-5. **Mobile (`390x844`) Responsiveness:**
-   - Zero horizontal page overflow; horizontally scrollable tab bars (`> 3` tabs) must include clear visual scroll affordances (fade/chevron/wrapping pill strip) so off-screen tabs aren't silently invisible.
-   - Header control groups must align into clean balanced rows on narrow screens.
-6. **Surface Craft & Contrast:**
-   - Readable body copy and subtle metadata (`>= 4.5:1` contrast); semantic badges used sparingly rather than turning every status/priority cell into loud pill clutter.
-7. **Domain Animation Presence Check:**
-   - If the user requested atmospheric background motion, tactile paper/bubble elements, or signature transitions, confirm those animated elements are visibly rendered, smooth (compositor-only), and include a pause control.
+### Gate A: Vision Fidelity (`VISION.md` / `DESIGN.md`)
+- Does the live render unmistakably express the requested aesthetic world and signature animation (for example: atmospheric background motion, tactile paper-tear edges, bubble physics, hardware console dials) rather than falling back to plain boxes?
+- Did the UI omit or contradict any explicit visual preference agreed upon with the user during brainstorming?
 
-## Step 3 -- Remake Decision Gate
-- Score the current render `1–10` across the 7 passes honestly.
-- **If score < 8/10 OR Pass 1 (`Template Rejection`), Pass 3 (`Icon/State`), or Pass 5 (`Mobile`) fails:**
-  1. List every specific visual flaw concisely.
-  2. Refactor layout architecture, color/typography tokens, and CSS/DOM controls—do **not** merely tweak padding by 2px if the overall structure looks generic.
-  3. Re-run `impeccable detect --json`, re-capture `1440x900` + `390x844` screenshots, and re-inspect before moving to final tests. Maximum 2 full remake iterations per turn.
+### Gate B: 7-Pass Pixel Redline
+1. **Anti-Boilerplate Rejection:** Reject `#f8fafc` cool-slate + `12px`-rounded white cards + 4-box KPI strip + `#1e40af` cobalt primary buttons unless requested; reject dark-slate purple/cyan glow blobs, eyebrow kickers, and single-side box bars.
+2. **Typography & Tabular Discipline:** Curated font scale (not unstyled system defaults) + `tabular-nums` on telemetry/counters.
+3. **Interactive Icon & Meter Parity:** `"Resume"` displays Play icon, `"Pause"` displays Pause bars, `aria-pressed` aligns; `scaleX` progress bars match `2/2` cleanly with zero CSS width-transition lag.
+4. **Control & Modal Geometry:** Focus rings clear outer borders cleanly; `<pre>` code/JSON blocks inside dialogs never clip closing braces `}`; modal actions share consistent button styling.
+5. **Mobile (`390x844`) Precision:** Zero horizontal overflow; overflowing horizontal tab strips show clear scroll affordance or wrap cleanly; stacked controls share consistent widths.
+6. **Surface Craft & Contrast:** Text & metadata `>= 4.5:1` contrast; restraint on badge pills.
+7. **Animation & Pause Control:** Compositor-only (`transform`, `opacity`, `clip-path`), `@media (hover: hover)` safety, `prefers-reduced-motion` support, and visible motion pause control when animated.
+
+## Step 3 -- Mandatory Remake Decision
+- Score `1–10` honestly across Gate A + Gate B.
+- **If Gate A fails OR Gate B < 8/10 OR any functional/icon/mobile defect exists:**
+  1. List exact structural flaws candidly (no self-congratulation).
+  2. Refactor layout architecture, typography, animations, and interactive DOM—not cosmetic 2px nudges.
+  3. Re-run `impeccable detect --json`, re-stage, re-capture `1440x900` + `390x844`, and re-grade (max 2 remake passes per cycle).
