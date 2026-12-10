@@ -7,12 +7,13 @@ This plugin uses Antigravity progressive disclosure. Do NOT load unrelated mode 
 Check the user's message in strict priority order:
 
 1. **Explicit User Switch (Always Wins Mid-Chat or New Chat):**
-   - Contains `"coding mode"`, `"pure coding"`, or `"backend mode"` -> **Coding Mode**
-   - Contains `"ui mode"`, `"pure ui"`, `"pure gui"`, or `"frontend mode"` -> **UI Mode**
-   - Contains `"hybrid mode"` or `"full-stack mode"` -> **Hybrid Mode**
-   - Contains `"normal mode"`, `"plain mode"`, `"default hydrogen"`, or `"skip agycraft"` -> **Normal Mode** (skip all AGYCraft skills and reply normally)
+   - `"coding mode"`, `"pure coding"`, `"switch to coding"`, or `"backend mode"` -> **Coding Mode**
+   - `"ui mode"`, `"pure ui"`, `"pure gui"`, `"gui mode"`, `"switch to ui"`, `"switch to gui"`, or `"frontend mode"` -> **UI Mode**
+   - `"hybrid mode"`, `"switch to hybrid"`, or `"full-stack mode"` -> **Hybrid Mode**
+   - `"normal mode"`, `"plain mode"`, `"default hydrogen"`, `"turn off agycraft"`, `"turn off craft skills"`, `"disable agycraft"`, `"pause agycraft"`, `"skip agycraft"`, or `"without craft skills"` -> **Normal Mode** (skip all AGYCraft skills and reply normally)
+   - `"auto mode"`, `"turn on agycraft"`, `"enable agycraft"`, or `"you decide"` -> proceed to Step 1.2 (**Automatic Routing**)
 
-2. **Automatic Routing (When User Does Not Name a Mode):**
+2. **Automatic Routing (When User Does Not Name a Mode or Uses Auto):**
    - Pure logic, APIs, CLI, algorithms, workers, databases, refactoring, debugging (zero HTML/CSS/UI) -> **Coding Mode**
    - Static websites, landing pages, design systems, visual polish, CSS/layout fixes (minimal business logic) -> **UI Mode**
    - Apps combining non-trivial stateful logic/engines with an interactive browser interface -> **Hybrid Mode**
@@ -26,8 +27,9 @@ Read ONLY the single matching skill before writing code (never read the other mo
 - **Hybrid Mode:** read `skills/hybrid-mode/SKILL.md`
 - **Normal Mode:** do not read any AGYCraft skill; proceed directly.
 
-## Step 3 -- Persistent Discipline Rules
+## Step 3 -- GUI Toggle & Persistent Rules
 
+- If the user asks how to permanently turn AGYCraft on or off in Antigravity GUI, link `[AGYCraft](customization://agycraft)` and explain they can toggle it live on the Customizations page without restarting.
 - Never alter `~/.gemini/config/config.json` directly from shell commands.
 - Respect user overrides: if the user asks to switch modes at any point, shift immediately on that turn.
 - Only report test counts, tool outputs, or static audit results directly observed after your final edit.

@@ -12,7 +12,8 @@
 
 <p align="center">
   <a href="#quickstart-for-antigravity-gui-zero-nodejs-needed">GUI Quickstart</a> ·
-  <a href="#switching-modes-in-chat">In-Chat Switching</a> ·
+  <a href="./GUIDE.md">User Guide</a> ·
+  <a href="#switching-modes--turning-skills-onoff">Mode & Toggle Guide</a> ·
   <a href="#empirical-benchmarks">Benchmarks</a> ·
   <a href="./reports/AGYCraft-Benchmark-Report.pdf">PDF Report</a> ·
   <a href="https://init-krish.github.io/agycraft/">Live HTML Report</a>
@@ -56,18 +57,19 @@ npx -y github:init-krish/agycraft init
 
 ---
 
-## Switching Modes in Chat
+## Switching Modes & Turning Skills On/Off
 
-Once installed, **only one plugin toggle exists** inside Antigravity Customizations (`AGYCraft`). To shift modes mid-project or start a new session cleanly, just start your message naturally—or let AGYCraft route automatically:
+Once installed, **one single plugin toggle (`AGYCraft`)** lives in Antigravity **Customizations -> Plugins** (flip it ON/OFF live anytime with no restart). Keep `AGYCraft` **ON** and tell Gemini 4 Hydrogen directly in chat when to load craft skills, switch modes, or turn them OFF:
 
-| Mode | What to Tell Gemini 4 Hydrogen | What Loads into Context | Ready-to-Use Prompt Example |
+| Mode | Exact Chat Command to Give Gemini 4 Hydrogen | What Loads into Context | Ready-to-Use Prompt Example |
 | :--- | :--- | :--- | :--- |
-| **Coding Mode** | `Coding mode:` or `Pure coding:` | Strictly `coding-mode` (`SPEC.md` gate, parity, Red-Green TDD) | `Coding mode: build an idempotent webhook retry worker with tests.` |
-| **UI Mode** | `UI mode:` or `Pure GUI:` | Strictly `ui-mode` (web standards, >=4.5:1 contrast, motion, pixel QA) | `UI mode: redesign this billing page without dark generic cards.` |
-| **Hybrid Mode** | `Hybrid mode:` | Strictly `hybrid-mode` (engine contract seam -> TDD -> visual QA) | `Hybrid mode: build a browser queue monitor with a tested JS engine.` |
-| **Normal Mode** | `Normal mode:` (or toggle OFF in GUI) | **Zero AGYCraft skills** (default Hydrogen behavior) | `Normal mode: explain how CSS stacking contexts work.` |
+| **Coding Mode** | `Coding mode:` or `Switch to coding mode` | Strictly `coding-mode` (`SPEC.md` gate, parity, Red-Green TDD) | `Switch to coding mode: build an idempotent webhook retry worker.` |
+| **GUI / UI Mode** | `GUI mode:` or `Switch to UI mode` | Strictly `ui-mode` (web standards, >=4.5:1 contrast, motion, pixel QA) | `Switch to GUI mode: redesign this billing page cleanly.` |
+| **Hybrid Mode** | `Hybrid mode:` or `Turn on hybrid mode` | Strictly `hybrid-mode` (engine seam -> TDD -> visual QA) | `Turn on hybrid mode: build a queue monitor with a tested JS engine.` |
+| **Normal (Off)** | `Normal mode:` or `Turn off craft skills` | **Zero AGYCraft skills** (default Hydrogen speed) | `Turn off craft skills and explain CSS stacking contexts quickly.` |
+| **Auto (Default)** | `Auto mode:` *(or omit any mode prefix)* | Hydrogen inspects your prompt and turns ON only 1 matching skill | `Build a CLI rate limiter` *(Hydrogen auto-picks Coding Mode)* |
 
-*Zero prefix = Auto Mode:* When you omit a prefix, the `< 2 KB` router in `AGENTS.md` classifies your task, loads strictly one matching skill, and announces `[AGYCraft: Coding]`, `[AGYCraft: UI]`, `[AGYCraft: Hybrid]`, or `[AGYCraft: Normal]` cleanly on its first line.
+Hydrogen announces `[AGYCraft: Coding]`, `[AGYCraft: UI]`, `[AGYCraft: Hybrid]`, or `[AGYCraft: Normal]` on its first line so you immediately see which mode shifted on. Full walkthrough + GUI toggle details: **[GUIDE.md](./GUIDE.md)**.
 
 ---
 
