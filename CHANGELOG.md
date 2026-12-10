@@ -2,6 +2,11 @@
 
 All notable releases and empirical benchmark milestones for AGYCraft are documented here.
 
+## [1.1.1] - 2026-12-10
+
+### Improved
+- Enriched `coding-mode/SKILL.md` with structured frontier thinking discipline distilled from multi-arm trials (read-before-edit, root-cause tracing, constructor clock parity, and strict scope restraint, authored cleanly under MIT).
+
 ## [1.1.0] - 2026-12-10
 
 ### Changed
