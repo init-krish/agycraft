@@ -2,6 +2,11 @@
 
 All notable releases and empirical benchmark milestones for AGYCraft are documented here.
 
+## [1.1.5] - 2026-12-10
+
+### Improved
+- Code-reviewed Hybrid orchestration for runtime stability: replaced relative `skills/...` paths with loader-safe skill names in `AGENTS.md` and `hybrid-mode/SKILL.md`, added a **Phase 3 Engine Freeze** stability guard preventing UI edits from breaking tested engine logic, added `node --check` for client UI JS, and capped concurrent subagent fan-out (`<= 2`) for free-tier rate-limit stability.
+
 ## [1.1.4] - 2026-12-10
 
 ### Improved

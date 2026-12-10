@@ -32,10 +32,10 @@ Check in strict priority order:
 
 ## Step 2 -- Load Matching Skills by Mode Scope
 
-Read ONLY the skills required for the resolved mode before designing or editing:
-- **Coding Mode:** read `skills/coding-mode/SKILL.md` only (keep UI and Hybrid skills unloaded).
-- **UI Mode:** read `skills/ui-mode/SKILL.md` (and consult `modern-web-guidance` if installed; keep Coding and Hybrid skills unloaded).
-- **Hybrid Mode:** read `skills/hybrid-mode/SKILL.md` as orchestrator, then apply `skills/coding-mode/SKILL.md` during **Phase 2 (Engine)** and `skills/ui-mode/SKILL.md` (plus `modern-web-guidance` if installed) during **Phase 3 (UI)**.
+Read ONLY the skills required for the resolved mode (using the exact `SKILL.md` paths from Available Skills, never guessing workspace-relative paths):
+- **Coding Mode:** read `coding-mode` only (keep `ui-mode` and `hybrid-mode` unloaded).
+- **UI Mode:** read `ui-mode` (and consult `modern-web-guidance` if installed; keep `coding-mode` and `hybrid-mode` unloaded).
+- **Hybrid Mode:** read `hybrid-mode` as orchestrator; load `coding-mode` only when entering **Phase 2 (Engine)** and load `ui-mode` (plus `modern-web-guidance` if installed) only when shifting into **Phase 3 (UI)**. Keep subagent fan-out bounded (`<= 2` concurrent) on free-tier quota.
 - **Normal Mode:** do not read any AGYCraft skill; proceed directly.
 
 ## Step 3 -- GUI Toggle & Persistent Rules

@@ -26,5 +26,6 @@ Deliver deliberate, domain-crafted, high-contrast interfaces validated determini
    - Animate strictly GPU-composited properties (`transform`, `opacity`, `clip-path`). Never animate layout geometry (`width`, `height`, `top`, `left`).
    - Pair interactions with physical deceleration curves (`--ease-out` or CSS `linear()` springs), gate hover effects under `@media (hover: hover) and (pointer: fine)`, honor `@media (prefers-reduced-motion: reduce)`, and provide a visible pause control on continuous ambient motion.
 
-5. **Multi-Viewport Browser QA Loop:**
-   - Inspect live desktop (`1440x900`) and mobile (`390x844`) captures directly (using the `browser` subagent or headless browser screenshot) verifying `0` console/HTTP errors, `0` horizontal overflow, zero label overlap, and crisp alignment before finishing.
+5. **Client Syntax & Multi-Viewport Browser QA Loop:**
+   - Run `node --check` on any client JS files (`app.js`) so syntax defects fail fast before browser testing.
+   - Inspect live desktop (`1440x900`) and mobile (`390x844`) captures directly (via the `browser` subagent or headless browser screenshot) verifying `0` console/HTTP errors, `0` horizontal overflow, zero label overlap, and crisp alignment before finishing.
