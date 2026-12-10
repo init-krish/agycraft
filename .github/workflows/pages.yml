@@ -32,9 +32,10 @@ jobs:
 
       - name: Stage live report bundle
         run: |
-          mkdir -p _site
+          mkdir -p _site/fonts
           cp reports/benchmark-report.html _site/index.html
           cp reports/AGYCraft-Benchmark-Report.pdf _site/AGYCraft-Benchmark-Report.pdf
+          cp reports/fonts/*.woff2 _site/fonts/
           npm run bench -- --json > _site/benchmark-results.json
 
       - name: Upload Pages artifact

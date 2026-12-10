@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/init-krish/agycraft/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/init-krish/agycraft/ci.yml?branch=main&style=flat-square&label=CI%20%26%20Benchmarks&color=0B5D46" alt="CI Status" /></a>
   <a href="https://github.com/init-krish/agycraft/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-111312?style=flat-square" alt="MIT License" /></a>
-  <img src="https://img.shields.io/badge/Node-%3E%3D20-111312?style=flat-square" alt="Node 20+" />
+  <img src="https://img.shields.io/badge/Node-%3E%3D22-111312?style=flat-square" alt="Node 22+" />
   <img src="https://img.shields.io/badge/Target-Gemini%204%20Hydrogen-C83E1B?style=flat-square" alt="Gemini 4 Hydrogen" />
   <img src="https://img.shields.io/badge/agy%20plugin%20validate-0%20warnings-0B5D46?style=flat-square" alt="Antigravity Plugin Validated" />
 </p>
@@ -46,7 +46,7 @@ Swap `agycraft-coding` for `agycraft-ui` or `agycraft-hybrid` anytime, then togg
 npx skills add init-krish/agycraft --agent antigravity-cli
 ```
 
-**3. Local CLI Helper and Benchmark Runner (`Node >= 20`)**
+**3. Local CLI Helper and Benchmark Runner (`Node >= 22`)**
 
 ```bash
 npx agycraft init --mode coding --local
@@ -112,7 +112,7 @@ Zero-dependency Node.js module implementing `TokenBucketLimiter`, `CircuitBreake
 
 ## Dynamic CI Benchmarking and Staging
 
-AGYCraft executes the benchmark grader dynamically inside GitHub Actions on Node `20` and `22`:
+AGYCraft executes the benchmark grader dynamically inside GitHub Actions on Node `22` and `24`:
 
 ```bash
 npm run bench -- --json       # Structured JSON telemetry for CI & regression checks
