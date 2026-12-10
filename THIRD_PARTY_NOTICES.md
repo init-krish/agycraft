@@ -26,7 +26,7 @@ AGYCraft (`github.com/init-krish/agycraft`) distributes its own MIT-licensed CLI
 
 ## Creative Commons Attribution 4.0 (CC-BY-4.0)
 9. **Unslop** (`heydamir/unslop`) -- https://github.com/heydamir/unslop
-   - Attribution: Created by Damir Sokolovsky (`@heydamir`). Referenced for structured layer-by-layer visual polish and refinement audits.
+   - Attribution: Created by Damir Sokolovsky (`@heydamir`). Structured 7-pass visual redline critique and iterative remake methodology packaged inside `plugins/agycraft/skills/ui-mode/references/unslop-critique.md`.
 
 ## Benchmark Citation Note (Non-Redistributed)
 - Scenario 1 included an external prompt-only comparison arm referencing public findings from `asgeirtj/system_prompts_leaks` (https://github.com/asgeirtj/system_prompts_leaks) solely to test compact behavioral rules versus baseline prompting. No proprietary third-party prompt text is packaged or redistributed inside AGYCraft.

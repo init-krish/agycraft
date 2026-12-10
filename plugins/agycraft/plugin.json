@@ -1,8 +1,8 @@
 {
   "name": "agycraft",
   "displayName": "AGYCraft",
-  "version": "1.1.5",
-  "description": "Progressive-disclosure engineering harness for Gemini 4 Hydrogen in Google Antigravity. Orchestrates full Pure Coding, full Pure UI, and combined Hybrid Full-Stack workflows with sticky cross-chat mode memory.",
+  "version": "1.2.0",
+  "description": "Progressive-disclosure engineering harness for Gemini 4 Hydrogen in Google Antigravity. Orchestrates full Pure Coding (thinking + parity + TDD), full Pure UI (DESIGN discovery + modern-web-guidance + impeccable + motion-physics + unslop screenshot remake loop), and Hybrid Full-Stack workflows.",
   "logo": "assets/logo.svg",
   "author": {
     "name": "Krishnan Madhuratnam",
@@ -12,7 +12,7 @@
   "repository": "https://github.com/init-krish/agycraft",
   "suggestedPrompts": [
     "Coding mode: define SPEC.md, lock defaults, and verify with Red-Green TDD",
-    "UI mode: audit web standards, >=4.5:1 contrast, motion physics, and multi-viewport QA",
-    "Hybrid mode: separate engine seam from UI, test engine first, then audit pixels"
+    "UI mode: probe visual style + signature motion, audit impeccable + unslop screenshots, remake until 8/10+",
+    "Hybrid mode: run full Coding Phase 2 -> Engine Freeze -> full UI Phase 3 + remake loop -> Phase 4 re-test"
   ]
 }

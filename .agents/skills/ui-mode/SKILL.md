@@ -7,25 +7,25 @@ description: >-
 
 # AGYCraft UI Mode
 
-Deliver deliberate, domain-crafted, high-contrast interfaces validated deterministically with static tooling and live multi-viewport screenshot QA.
+Deliver distinctive, high-craft interfaces driven by explicit user visual direction, modern web standards, deterministic linting, compositor physics, and an iterative screenshot remake loop.
 
 ## Execution Sequence
 
-1. **Web Standards First (`modern-web-guidance`):**
-   - Consult the installed `modern-web-guidance` skill (or run `npx -y modern-web-guidance@latest`) before implementing modals (`<dialog>`, `@starting-style`), popovers, range inputs, tabs, or accordions (`<details>`, `::details-content`).
+1. **Interactive UI Direction & `DESIGN.md` Commitment (Before Writing CSS):**
+   - **If the user already specified visual taste or signature motion** (e.g., `"frontier lab animation"`, `"torn-paper collage"`, `"bubble physics"`, `"Swiss hairline grid"`), lock that exact aesthetic into `DESIGN.md`.
+   - **If the user left UI look/motion unspecified** and `ask_question` is available in an interactive chat: probe once (2 concise questions max) asking preferred **Aesthetic Direction** (e.g., *Swiss Technical Ledger*, *Hardware / Frontier Console*, *Tactile Print / Torn-Paper*, *Minimal Dark Studio*) and **Signature Motion Element** (e.g., *Live Ambient Background Canvas/SVG + Pause Control*, *Tactile `linear()` Spring Controls*, *Restrained State Transitions Only*).
+   - Explicitly reject generic SaaS boilerplate inside `DESIGN.md`: **NO** cool gray `#f8fafc` backgrounds paired with `12px`-rounded white cards + 4-box KPI row + `#1e40af` cobalt buttons, **NO** dark-slate/cyan glow clichés, kickers above headings, or single-side rounded card bars.
 
-2. **Visual System & Zero-Template Craft Floor:**
-   - Commit upfront to an intentional visual identity, deliberate typography pairing (self-hosted `.woff2` or well-matched display + body faces), and high-contrast color tokens (`>= 4.5:1` on readable text and metadata).
-   - Explicitly reject generic template defaults: dark-slate/navy cards with cyan glow blobs, uniform icon + heading + paragraph card grids, eyebrow kickers above headings, single-side colored accent bars on rounded boxes, and text glyphs/emojis replacing clean `<svg>` icons.
+2. **Web Standards & Motion Rules:**
+   - Consult installed `modern-web-guidance` (or `npx -y modern-web-guidance@latest`) before dialogs (`<dialog>`, `@starting-style`), popovers, custom range sliders, tabs, or accordions (`<details>`).
+   - Read [references/motion-physics.md](./references/motion-physics.md) and apply compositor-only motion (`transform`, `opacity`, `clip-path`), instant meter alignment (`scaleX`), fine-pointer hover gating, `prefers-reduced-motion`, and ambient pause toggles.
 
-3. **Static Design Verification (`impeccable detect`):**
-   - Check `IMPECCABLE=$(command -v impeccable || echo "$HOME/.local/bin/impeccable")`.
-   - When executable, run `"$IMPECCABLE" detect --json <html/css/js targets>` and resolve every warning/antipattern until it returns `[]` (`0` findings). If unavailable locally, manually audit contrast, font scale, and layout against Step 2.
+3. **Build & Run Deterministic Pre-Visual Checks:**
+   - Check `IMPECCABLE=$(command -v impeccable || echo "$HOME/.local/bin/impeccable")`. When executable, run `"$IMPECCABLE" detect --json <html/css/js targets>` until `[]` (`0` findings).
+   - Run `node --check` on client JavaScript (`app.js`).
 
-4. **Compositor Motion Physics:**
-   - Animate strictly GPU-composited properties (`transform`, `opacity`, `clip-path`). Never animate layout geometry (`width`, `height`, `top`, `left`).
-   - Pair interactions with physical deceleration curves (`--ease-out` or CSS `linear()` springs), gate hover effects under `@media (hover: hover) and (pointer: fine)`, honor `@media (prefers-reduced-motion: reduce)`, and provide a visible pause control on continuous ambient motion.
-
-5. **Client Syntax & Multi-Viewport Browser QA Loop:**
-   - Run `node --check` on any client JS files (`app.js`) so syntax defects fail fast before browser testing.
-   - Inspect live desktop (`1440x900`) and mobile (`390x844`) captures directly (via the `browser` subagent or headless browser screenshot) verifying `0` console/HTTP errors, `0` horizontal overflow, zero label overlap, and crisp alignment before finishing.
+4. **Mandatory Screenshot -> `unslop` Critique -> Remake Loop:**
+   - Read [references/unslop-critique.md](./references/unslop-critique.md).
+   - Capture desktop (`1440x900`, including modals/tabs/controls) and mobile (`390x844`) views via `browser` subagent or headless browser, then **read the screenshots directly**.
+   - Score strictly against the 7-Pass Pixel Redline (template rejection, font/tabular pairing, Play/Pause & meter sync, modal padding, mobile scroll affordance, contrast, signature motion presence).
+   - **If score `< 8/10` or ANY pass fails, refactor CSS/DOM architecture and re-capture screenshots before completing (max 2 remake passes).**

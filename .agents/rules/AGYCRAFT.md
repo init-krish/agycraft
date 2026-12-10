@@ -2,7 +2,7 @@
 
 **Configured Default Mode:** `auto`
 
-This plugin uses Antigravity progressive disclosure. Do NOT load unrelated mode skills into context. Pick ONE active mode per turn and state it cleanly on the first line of execution (`[AGYCraft: Coding]`, `[AGYCraft: UI]`, `[AGYCraft: Hybrid]`, or `[AGYCraft: Normal]`).
+This plugin uses Antigravity progressive disclosure. Do NOT dump unrelated mode skills into context. Pick ONE active mode per turn and state it cleanly on the first line of execution (`[AGYCraft: Coding]`, `[AGYCraft: UI]`, `[AGYCraft: Hybrid]`, or `[AGYCraft: Normal]`).
 
 ## Step 1 -- Resolve Active Mode (Session-Sticky + Cross-Chat Default)
 
@@ -32,15 +32,16 @@ Check in strict priority order:
 
 ## Step 2 -- Load Matching Skills by Mode Scope
 
-Read ONLY the skills required for the resolved mode (using the exact `SKILL.md` paths from Available Skills, never guessing workspace-relative paths):
-- **Coding Mode:** read `coding-mode` only (keep `ui-mode` and `hybrid-mode` unloaded).
-- **UI Mode:** read `ui-mode` (and consult `modern-web-guidance` if installed; keep `coding-mode` and `hybrid-mode` unloaded).
-- **Hybrid Mode:** read `hybrid-mode` as orchestrator; load `coding-mode` only when entering **Phase 2 (Engine)** and load `ui-mode` (plus `modern-web-guidance` if installed) only when shifting into **Phase 3 (UI)**. Keep subagent fan-out bounded (`<= 2` concurrent) on free-tier quota.
+Read ONLY the skills required for the resolved mode (using exact `SKILL.md` paths from Available Skills, never guessing workspace-relative paths):
+- **Coding Mode:** read `coding-mode` (plus its `references/sonnet-thinking-checklist.md` on non-trivial stateful tasks; keep UI and Hybrid skills unloaded).
+- **UI Mode:** read `ui-mode` (plus its `references/motion-physics.md` and `references/unslop-critique.md`, and consult `modern-web-guidance` if installed; keep Coding and Hybrid unloaded).
+- **Hybrid Mode:** read `hybrid-mode` as orchestrator; load `coding-mode` during **Phase 2 (Engine)** and load `ui-mode` (plus its `motion-physics.md` / `unslop-critique.md` and `modern-web-guidance`) during **Phase 3 (UI)**. Keep subagent fan-out bounded (`<= 2` concurrent) on free-tier quota.
 - **Normal Mode:** do not read any AGYCraft skill; proceed directly.
 
-## Step 3 -- GUI Toggle & Persistent Rules
+## Step 3 -- GUI Toggle, Self-Update & Persistent Rules
 
-- If the user asks how to permanently turn AGYCraft on or off in Antigravity GUI, link `[AGYCraft](customization://agycraft)` and explain they can toggle it live on the Customizations page without restarting.
+- If the user asks how to permanently turn AGYCraft on or off in Antigravity GUI, link `[AGYCraft](customization://agycraft)` and explain they can toggle it live on Customizations without restarting.
+- If the user asks to update AGYCraft to the latest version, read `INSTALL_AGENT.md` / run `npx -y github:init-krish/agycraft update` while preserving their `Configured Default Mode`.
 - Never alter `~/.gemini/config/config.json` directly from shell commands.
 - Respect user overrides: shift immediately on the turn the user requests a mode change.
 - Only report test counts, tool outputs, or static audit results directly observed after your final edit.

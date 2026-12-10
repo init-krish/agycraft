@@ -40,6 +40,16 @@ test('agycraft init installs unified progressive-disclosure bundle without mutat
     const updatedAgents = await fs.readFile(path.join(pluginDir, 'rules', 'AGENTS.md'), 'utf8');
     assert.match(updatedAgents, /\*\*Configured Default Mode:\*\* `ui`/);
 
+    const updRes = await execFileAsync(process.execPath, [CLI_PATH, 'update'], {
+      env: { ...process.env, AGYCRAFT_HOME: tmpHome, AGYCRAFT_SOURCE_DIR: path.resolve(__dirname, '..') }
+    });
+    assert.match(updRes.stdout, /Preserved Mode\s*:\s*ui/);
+    const afterUpd = await fs.readFile(path.join(pluginDir, 'rules', 'AGENTS.md'), 'utf8');
+    assert.match(afterUpd, /\*\*Configured Default Mode:\*\* `ui`/);
+    await fs.access(path.join(pluginDir, 'skills', 'ui-mode', 'references', 'unslop-critique.md'));
+    await fs.access(path.join(pluginDir, 'skills', 'ui-mode', 'references', 'motion-physics.md'));
+    await fs.access(path.join(pluginDir, 'skills', 'coding-mode', 'references', 'sonnet-thinking-checklist.md'));
+
     const doc = await execFileAsync(process.execPath, [CLI_PATH, 'doctor'], {
       env: { ...process.env, AGYCRAFT_HOME: tmpHome }
     });

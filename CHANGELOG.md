@@ -2,6 +2,13 @@
 
 All notable releases and empirical benchmark milestones for AGYCraft are documented here.
 
+## [1.2.0] - 2026-12-10
+
+### Added
+- Packaged full modular `references/` inside `plugins/agycraft/skills/` (`unslop-critique.md` CC-BY-4.0 visual redline + mandatory `< 8/10` screenshot remake loop, `motion-physics.md` MIT compositor/spring rules, `sonnet-thinking-checklist.md` boundary verification guide).
+- Added interactive UI taste & signature animation probe (`DESIGN.md`) before CSS styling in `ui-mode` and `hybrid-mode` when aesthetics are unspecified, explicitly rejecting light `#f8fafc` 4-KPI-card SaaS templates.
+- Added `agycraft update` CLI subcommand and chat-driven update rules preserving `Configured Default Mode`.
+
 ## [1.1.5] - 2026-12-10
 
 ### Improved

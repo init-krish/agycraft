@@ -44,9 +44,12 @@ Hydrogen reads [`INSTALL_AGENT.md`](./INSTALL_AGENT.md), copies **only** `plugin
 ### Option B -- Native Plugin or Cross-Agent Skills CLI
 
 ```bash
-# Antigravity native plugin install
+# Antigravity native plugin install / update
 git clone https://github.com/init-krish/agycraft.git
 agy plugin install ./agycraft/plugins/agycraft
+
+# Or update an existing install while preserving Configured Default Mode
+npx -y github:init-krish/agycraft update
 
 # Or install skills directly across Antigravity, Cursor, and Claude Code
 npx skills add init-krish/agycraft --agent antigravity-cli
@@ -64,8 +67,8 @@ Once installed, **one single plugin toggle (`AGYCraft`)** lives in Antigravity *
 | Mode | Exact Chat Command to Give Gemini 4 Hydrogen | What Loads into Context | Ready-to-Use Prompt Example |
 | :--- | :--- | :--- | :--- |
 | **Coding Mode** | `Coding mode:` or `Switch to coding mode` | Strictly `coding-mode` (`SPEC.md` gate, parity, Red-Green TDD) | `Switch to coding mode: build an idempotent webhook retry worker.` |
-| **GUI / UI Mode** | `GUI mode:` or `Switch to UI mode` | Strictly `ui-mode` (web standards, >=4.5:1 contrast, motion, pixel QA) | `Switch to GUI mode: redesign this billing page cleanly.` |
-| **Hybrid Mode** | `Hybrid mode:` or `Turn on hybrid mode` | Orchestrates **full `coding-mode` + full `ui-mode`** across 4 strict phases (`SPEC.md` -> TDD -> static & pixel QA -> final re-test) | `Turn on hybrid mode: build a queue monitor with a tested JS engine.` |
+| **GUI / UI Mode** | `GUI mode:` or `Switch to UI mode` | `ui-mode` + `DESIGN` probe + `modern-web-guidance` + `impeccable` + `motion-physics` + **`unslop` screenshot remake loop** | `Switch to GUI mode: build a frontier-lab page with ambient canvas motion.` |
+| **Hybrid Mode** | `Hybrid mode:` or `Turn on hybrid mode` | Full `coding-mode` (Phase 2) -> **Engine Freeze** -> full `ui-mode` + **7-pass remake loop** (Phase 3) -> engine re-test (Phase 4) | `Turn on hybrid mode: build a queue monitor with a tested JS engine.` |
 | **Normal (Off)** | `Normal mode:` or `Turn off craft skills` | **Zero AGYCraft skills** (default Hydrogen speed) | `Turn off craft skills and explain CSS stacking contexts quickly.` |
 | **Auto (Default)** | `Auto mode:` *(or omit any mode prefix)* | Hydrogen inspects your prompt and turns ON only 1 matching skill | `Build a CLI rate limiter` *(Hydrogen auto-picks Coding Mode)* |
 

@@ -40,7 +40,7 @@ Look for `[AGYCraft: <Mode>]` on Hydrogen's first line to verify the active mode
 | :--- | :--- | :--- |
 | **Pure Coding Mode** | `"Switch to coding mode: build a retry queue with tests."` | Prints `[AGYCraft: Coding]`, loads **only** `coding-mode` (`SPEC.md`, parity, Red-Green TDD), and keeps UI skills unloaded. |
 | **Pure GUI / UI Mode** | `"Switch to GUI mode: redesign our pricing section cleanly."` | Prints `[AGYCraft: UI]`, loads **only** `ui-mode` (web standards, contrast, motion, desktop/mobile QA). |
-| **Hybrid Mode** | `"Turn on hybrid mode: build a local rate-limiter simulator + live dashboard."` | Prints `[AGYCraft: Hybrid]`, runs the **full `coding-mode` stack** on engine logic first, then runs the **full `ui-mode` stack** (`modern-web-guidance`, `impeccable detect`, spring motion, `1440px`/`390px` visual QA), then re-runs all engine tests. |
+| **Hybrid Mode** | `"Turn on hybrid mode: build a task scheduler + UI."` | Prints `[AGYCraft: Hybrid]`, locks `SPEC.md` + `DESIGN.md` (asking UI taste/animation if unspecified), runs **full `coding-mode`** TDD + thinking checklist -> freezes engine -> runs **full `ui-mode`** (`modern-web-guidance`, `impeccable detect`, `motion-physics`, **7-pass `unslop` screenshot remake loop**) -> re-runs engine tests. |
 | **Normal Mode (Off)** | `"Normal mode: summarize this diff quickly."` *(or `"Turn off AGYCraft"`)* | Prints `[AGYCraft: Normal]`, bypasses all AGYCraft skills, and answers directly. |
 
 ---
@@ -54,3 +54,21 @@ Follow AGYCraft's router strictly: inspect my task below, pick ONE mode (Coding,
 
 Task: [Describe what you want to build or fix]
 ```
+
+---
+
+## 4. Updating AGYCraft Without Losing Your Mode Preference
+
+Antigravity does not auto-poll GitHub repositories by default so updates remain predictable and safe. Pick any option below:
+
+* **Tell Gemini 4 Hydrogen in Chat (Zero CLI):**
+  > `"Update AGYCraft to the latest version from https://github.com/init-krish/agycraft following INSTALL_AGENT.md and preserve my Configured Default Mode."`
+* **One-Line CLI Update:**
+  ```bash
+  npx -y github:init-krish/agycraft update
+  ```
+* **Optional Scheduled Auto-Update (macOS/Linux `cron`):**
+  If you want automatic background updates (for example every Sunday at 09:00):
+  ```bash
+  0 9 * * 0 npx -y github:init-krish/agycraft update >/dev/null 2>&1
+  ```
