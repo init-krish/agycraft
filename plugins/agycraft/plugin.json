@@ -1,0 +1,18 @@
+{
+  "name": "agycraft",
+  "displayName": "AGYCraft",
+  "version": "1.1.0",
+  "description": "Progressive-disclosure engineering harness for Gemini 4 Hydrogen in Google Antigravity. Automatically switches between Pure Coding, Pure UI, Hybrid Full-Stack, and Normal workflows cleanly in chat without wasting context tokens.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Krishnan Madhuratnam",
+    "url": "https://github.com/init-krish"
+  },
+  "homepage": "https://github.com/init-krish/agycraft",
+  "repository": "https://github.com/init-krish/agycraft",
+  "suggestedPrompts": [
+    "Coding mode: define SPEC.md, lock defaults, and verify with Red-Green TDD",
+    "UI mode: audit web standards, >=4.5:1 contrast, motion physics, and multi-viewport QA",
+    "Hybrid mode: separate engine seam from UI, test engine first, then audit pixels"
+  ]
+}

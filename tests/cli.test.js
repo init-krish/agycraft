@@ -5,53 +5,55 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
 
 const execFileAsync = promisify(execFile);
-const CLI_PATH = path.resolve(import.meta.dirname, '../bin/agycraft.js');
-const BENCH_PATH = path.resolve(import.meta.dirname, '../benchmarks/run-benchmarks.mjs');
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const CLI_PATH = path.resolve(__dirname, '../bin/agycraft.js');
+const BENCH_PATH = path.resolve(__dirname, '../benchmarks/run-benchmarks.mjs');
 
-test('agycraft init installs all 3 profiles, activates chosen mode, and switches via mode command without mutating config.json', async () => {
+test('agycraft init installs unified progressive-disclosure bundle without mutating config.json', async () => {
   const tmpHome = await fs.mkdtemp(path.join(os.tmpdir(), 'agycraft-cli-'));
   try {
     const initRes = await execFileAsync(process.execPath, [CLI_PATH, 'init', '--mode', 'coding'], {
       env: { ...process.env, AGYCRAFT_HOME: tmpHome }
     });
-    assert.match(initRes.stdout, /Active Profile\s*:\s*agycraft-coding/);
+    assert.match(initRes.stdout, /AGYCraft unified plugin installed/);
 
-    for (const pluginName of ['agycraft-coding', 'agycraft-ui', 'agycraft-hybrid']) {
-      const pj = JSON.parse(await fs.readFile(path.join(tmpHome, 'plugins', pluginName, 'plugin.json'), 'utf8'));
-      assert.equal(pj.name, pluginName);
-      const agents = await fs.readFile(path.join(tmpHome, 'plugins', pluginName, 'rules', 'AGENTS.md'), 'utf8');
-      assert.ok(agents.length > 100);
-    }
+    const pluginDir = path.join(tmpHome, 'plugins', 'agycraft');
+    const pj = JSON.parse(await fs.readFile(path.join(pluginDir, 'plugin.json'), 'utf8'));
+    assert.equal(pj.name, 'agycraft');
+    await fs.access(path.join(pluginDir, 'rules', 'AGENTS.md'));
+    await fs.access(path.join(pluginDir, 'skills', 'coding-mode', 'SKILL.md'));
+    await fs.access(path.join(pluginDir, 'skills', 'ui-mode', 'SKILL.md'));
+    await fs.access(path.join(pluginDir, 'skills', 'hybrid-mode', 'SKILL.md'));
 
     await assert.rejects(() => fs.access(path.join(tmpHome, 'config.json')));
 
     const modeRes = await execFileAsync(process.execPath, [CLI_PATH, 'mode', 'ui'], {
       env: { ...process.env, AGYCRAFT_HOME: tmpHome }
     });
-    assert.match(modeRes.stdout, /Active Profile\s*:\s*agycraft-ui/);
+    assert.match(modeRes.stdout, /Active preference set to: ui/);
 
     const doc = await execFileAsync(process.execPath, [CLI_PATH, 'doctor'], {
       env: { ...process.env, AGYCRAFT_HOME: tmpHome }
     });
-    assert.match(doc.stdout, /agycraft-coding @ v1\.0\.0 \[standby\]/);
-    assert.match(doc.stdout, /agycraft-ui @ v1\.0\.0 \[ACTIVE\]/);
-    assert.match(doc.stdout, /agycraft-hybrid @ v1\.0\.0 \[standby\]/);
+    assert.match(doc.stdout, /agycraft @ v1\.1\.0/);
+    assert.match(doc.stdout, /Mode Pref\s*:\s*ui/);
   } finally {
     await fs.rm(tmpHome, { recursive: true, force: true });
   }
 });
 
-test('agycraft --local keeps only the chosen profile in project .gemini/plugins', async () => {
+test('agycraft --local installs workspace .agents bundle cleanly', async () => {
   const tmpProj = await fs.mkdtemp(path.join(os.tmpdir(), 'agycraft-local-'));
   try {
     await execFileAsync(process.execPath, [CLI_PATH, 'init', '--mode', 'hybrid', '--local'], { cwd: tmpProj });
-    await fs.access(path.join(tmpProj, '.gemini', 'plugins', 'agycraft-hybrid', 'plugin.json'));
+    await fs.access(path.join(tmpProj, '.agents', 'rules', 'AGYCRAFT.md'));
+    await fs.access(path.join(tmpProj, '.agents', 'skills', 'hybrid-mode', 'SKILL.md'));
 
-    await execFileAsync(process.execPath, [CLI_PATH, 'mode', 'coding', '--local'], { cwd: tmpProj });
-    await fs.access(path.join(tmpProj, '.gemini', 'plugins', 'agycraft-coding', 'plugin.json'));
-    await assert.rejects(() => fs.access(path.join(tmpProj, '.gemini', 'plugins', 'agycraft-hybrid')));
+    const doc = await execFileAsync(process.execPath, [CLI_PATH, 'doctor', '--local'], { cwd: tmpProj });
+    assert.match(doc.stdout, /Workspace\s*:\s*\.agents installed/);
   } finally {
     await fs.rm(tmpProj, { recursive: true, force: true });
   }

@@ -15,7 +15,5 @@ Before opening a pull request, verify all checks locally:
 npm run check
 npm test
 npm run bench
-agy plugin validate ./plugins/agycraft-coding --strict
-agy plugin validate ./plugins/agycraft-ui --strict
-agy plugin validate ./plugins/agycraft-hybrid --strict
+agy plugin validate ./plugins/agycraft --strict
 ```

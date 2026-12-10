@@ -1,5 +1,14 @@
 import assert from 'node:assert/strict';
 
+// Compatibility fallback so frozen Arm E benchmarks run on Node 18 and 20 as well as 22+.
+if (typeof Promise.withResolvers !== 'function') {
+  Promise.withResolvers = function withResolvers() {
+    let resolve, reject;
+    const promise = new Promise((res, rej) => { resolve = res; reject = rej; });
+    return { promise, resolve, reject };
+  };
+}
+
 const ARMS = [
   { id: 'Arm A (Baseline)', path: './s1-arm-a-baseline/rateLimiter.js' },
   { id: 'Arm B (Current Stack)', path: './s1-arm-b-current/rateLimiter.js' },

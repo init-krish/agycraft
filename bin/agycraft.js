@@ -13,26 +13,30 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PKG_ROOT = path.resolve(__dirname, '..');
 
 const MODES = {
+  auto: {
+    id: 'auto',
+    label: 'Auto Router (Lets Gemini 4 Hydrogen route Coding / UI / Hybrid per prompt)',
+    prompt: 'Follow AGYCraft: route this task automatically to coding-mode, ui-mode, or hybrid-mode before editing.'
+  },
   coding: {
     id: 'coding',
-    pluginDirName: 'agycraft-coding',
-    label: 'Pure Coding (Backend APIs, CLIs, Algorithms, Concurrency)',
-    prompt: 'Build [module/feature]. Follow agycraft-coding: write SPEC.md and lock ambiguous defaults first, enforce read/write parity, run adversarial Red-Green TDD, and verify with node --check && node --test.',
-    whenToUse: 'Backend services, state machines, workers, CLIs, refactors, data structures.'
+    label: 'Coding Mode (Backend, CLIs, State Machines, Red-Green TDD)',
+    prompt: 'Coding mode: build [module/feature] using coding-mode.'
   },
   ui: {
     id: 'ui',
-    pluginDirName: 'agycraft-ui',
-    label: 'Pure UI (Design Systems, Web Apps, Motion, Accessibility QA)',
-    prompt: 'Design [page/component]. Follow agycraft-ui: query modern-web-guidance first, enforce >=4.5:1 contrast and static lint (0 findings), use compositor-only motion, and verify 1440px and 390px captures.',
-    whenToUse: 'Landing pages, dashboards, visual redesigns, interactive UI components.'
+    label: 'UI Mode (Design Systems, Accessibility, Motion, Multi-Viewport QA)',
+    prompt: 'UI mode: design [page/component] using ui-mode.'
   },
   hybrid: {
     id: 'hybrid',
-    pluginDirName: 'agycraft-hybrid',
-    label: 'Hybrid Full-Stack (Stateful Engine + Interactive UI)',
-    prompt: 'Build [app/system]. Follow agycraft-hybrid: Phase 1 SPEC.md contract seam -> Phase 2 engine unit tests passing -> Phase 3 static & multi-viewport UI verification + final engine re-test.',
-    whenToUse: 'Apps combining stateful logic/engines with interactive browser interfaces.'
+    label: 'Hybrid Mode (Contract Seam -> Engine TDD -> UI Audit)',
+    prompt: 'Hybrid mode: build [app/system] using hybrid-mode.'
+  },
+  normal: {
+    id: 'normal',
+    label: 'Normal Mode (Standard Gemini 4 Hydrogen, skip AGYCraft skills)',
+    prompt: 'Normal mode: answer directly without loading AGYCraft mode workflows.'
   }
 };
 
@@ -40,12 +44,6 @@ function getConfigRoot() {
   return process.env.AGYCRAFT_HOME
     ? path.resolve(process.env.AGYCRAFT_HOME)
     : path.join(os.homedir(), '.gemini', 'config');
-}
-
-function getPluginsBase(flags) {
-  return flags.local
-    ? path.resolve(process.cwd(), '.gemini', 'plugins')
-    : path.join(getConfigRoot(), 'plugins');
 }
 
 function parseFlags(argv) {
@@ -75,26 +73,30 @@ function parseFlags(argv) {
 function normalizeMode(raw) {
   if (!raw) return null;
   const k = raw.toLowerCase().trim();
+  if (k === 'auto') return 'auto';
   if (k === 'coding' || k === 'pure-coding') return 'coding';
-  if (k === 'ui' || k === 'pure-ui') return 'ui';
+  if (k === 'ui' || k === 'pure-ui' || k === 'gui' || k === 'pure-gui') return 'ui';
   if (k === 'hybrid') return 'hybrid';
+  if (k === 'normal' || k === 'plain' || k === 'off') return 'normal';
   return null;
 }
 
 async function chooseModeInteractive() {
   if (!process.stdin.isTTY) {
-    return 'hybrid';
+    return 'auto';
   }
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
   try {
-    console.log('\nAGYCraft Setup -- Select Active Mode for Gemini 4 Hydrogen');
-    console.log(`  1) ${MODES.coding.label}`);
-    console.log(`  2) ${MODES.ui.label}`);
-    console.log(`  3) ${MODES.hybrid.label} [Default]\n`);
-    const ans = (await rl.question('Choose preference [1-3, default 3]: ')).trim();
-    if (ans === '1') return 'coding';
-    if (ans === '2') return 'ui';
-    return 'hybrid';
+    console.log('\nAGYCraft Setup -- Default Mode Preference for Gemini 4 Hydrogen');
+    console.log('  1) Auto Router (Recommended -- switches Coding / UI / Hybrid automatically per prompt)');
+    console.log('  2) Coding Mode (Backend, CLIs, Concurrency, Red-Green TDD)');
+    console.log('  3) UI Mode     (Design Systems, Static Audit, Multi-Viewport QA)');
+    console.log('  4) Hybrid Mode (Engine Contract Seam + UI QA)\n');
+    const ans = (await rl.question('Choose preference [1-4, default 1]: ')).trim();
+    if (ans === '2') return 'coding';
+    if (ans === '3') return 'ui';
+    if (ans === '4') return 'hybrid';
+    return 'auto';
   } finally {
     rl.close();
   }
@@ -114,85 +116,82 @@ async function copyDir(src, dest) {
   }
 }
 
-async function syncAntigravityPluginToggle(activeModeKey, flags) {
-  if (flags.local || process.env.AGYCRAFT_HOME) return;
-  for (const [key, spec] of Object.entries(MODES)) {
-    const subCmd = key === activeModeKey ? 'enable' : 'disable';
+async function installUnifiedBundle(flags) {
+  if (flags.local) {
+    const agentsDir = path.resolve(process.cwd(), '.agents');
+    await copyDir(path.join(PKG_ROOT, '.agents'), agentsDir);
+    return { scope: 'workspace', targetDir: agentsDir };
+  }
+  const pluginDir = path.join(getConfigRoot(), 'plugins', 'agycraft');
+  await fs.rm(pluginDir, { recursive: true, force: true });
+  await copyDir(path.join(PKG_ROOT, 'plugins', 'agycraft'), pluginDir);
+  if (!process.env.AGYCRAFT_HOME) {
     try {
-      await execFileAsync('agy', ['plugin', subCmd, spec.pluginDirName], { timeout: 5000 });
+      await execFileAsync('agy', ['plugin', 'enable', 'agycraft'], { timeout: 5000 });
     } catch {
-      // Optional when Antigravity CLI is unavailable in non-IDE shells.
+      // Optional when Antigravity CLI is not on PATH.
     }
   }
+  return { scope: 'global', targetDir: pluginDir };
 }
 
-async function activateMode(modeKey, flags, ensureInstalled) {
-  const modeSpec = MODES[modeKey];
-  const pluginsBase = getPluginsBase(flags);
-  await fs.mkdir(pluginsBase, { recursive: true });
-
-  if (flags.local) {
-    // Workspace-local installs keep only the chosen active profile directory to avoid rule overlap.
-    for (const spec of Object.values(MODES)) {
-      await fs.rm(path.join(pluginsBase, spec.pluginDirName), { recursive: true, force: true });
-    }
-    await copyDir(path.join(PKG_ROOT, 'plugins', modeSpec.pluginDirName), path.join(pluginsBase, modeSpec.pluginDirName));
-  } else if (ensureInstalled) {
-    for (const spec of Object.values(MODES)) {
-      const dest = path.join(pluginsBase, spec.pluginDirName);
-      await fs.rm(dest, { recursive: true, force: true });
-      await copyDir(path.join(PKG_ROOT, 'plugins', spec.pluginDirName), dest);
-    }
-  } else {
-    try {
-      await fs.access(path.join(pluginsBase, modeSpec.pluginDirName, 'plugin.json'));
-    } catch {
-      await copyDir(path.join(PKG_ROOT, 'plugins', modeSpec.pluginDirName), path.join(pluginsBase, modeSpec.pluginDirName));
-    }
-  }
-
-  const statePath = path.join(pluginsBase, '.agycraft-state.json');
+async function writePreference(modeKey, targetDir) {
+  const statePath = path.join(targetDir, '.agycraft-state.json');
   await fs.writeFile(
     statePath,
-    JSON.stringify({ activeMode: modeKey, activePlugin: modeSpec.pluginDirName, updatedAt: new Date().toISOString() }, null, 2) + '\n',
+    JSON.stringify({ preferredMode: modeKey, updatedAt: new Date().toISOString() }, null, 2) + '\n',
     'utf8'
   );
-
-  await syncAntigravityPluginToggle(modeKey, flags);
-
-  console.log(`\n[OK] Active Profile : ${modeSpec.pluginDirName} (${modeSpec.id})`);
-  console.log(`     Best For       : ${modeSpec.whenToUse}`);
-  console.log(`     Plugins Dir    : ${pluginsBase}`);
-  console.log('\nSwitch modes anytime:');
-  console.log(`  agycraft mode coding | ui | hybrid${flags.local ? ' --local' : ''}`);
-  console.log('\nPaste this starter prompt into your Antigravity session:');
-  console.log(`  ${modeSpec.prompt}\n`);
 }
 
 async function cmdInit(flags) {
   let modeKey = normalizeMode(flags.mode);
   if (flags.mode && !modeKey) {
-    console.error(`Unknown --mode "${flags.mode}". Valid choices: coding, ui, hybrid`);
+    console.error(`Unknown --mode "${flags.mode}". Valid choices: auto, coding, ui, hybrid, normal`);
     process.exitCode = 1;
     return;
   }
   if (!modeKey) {
-    modeKey = flags.yes ? 'hybrid' : await chooseModeInteractive();
+    modeKey = flags.yes ? 'auto' : await chooseModeInteractive();
   }
-  await activateMode(modeKey, flags, true);
+
+  const installed = await installUnifiedBundle(flags);
+  await writePreference(modeKey, installed.targetDir);
+
+  const spec = MODES[modeKey];
+  console.log(`\n[OK] AGYCraft unified plugin installed (${installed.scope})`);
+  console.log(`     Install Path  : ${installed.targetDir}`);
+  console.log(`     Preference    : ${spec.id}`);
+  console.log('\nSwitch modes anytime directly inside Antigravity GUI chat:');
+  console.log('  - "Coding mode: ..."  |  "UI mode: ..."  |  "Hybrid mode: ..."  |  "Normal mode: ..."');
+  console.log(`\nStarter prompt:\n  ${spec.prompt}\n`);
 }
 
 async function cmdMode(positionalArg, flags) {
   let modeKey = normalizeMode(flags.mode || positionalArg);
   if ((flags.mode || positionalArg) && !modeKey) {
-    console.error(`Unknown mode "${flags.mode || positionalArg}". Valid choices: coding, ui, hybrid`);
+    console.error(`Unknown mode "${flags.mode || positionalArg}". Valid choices: auto, coding, ui, hybrid, normal`);
     process.exitCode = 1;
     return;
   }
   if (!modeKey) {
     modeKey = await chooseModeInteractive();
   }
-  await activateMode(modeKey, flags, false);
+
+  const targetDir = flags.local
+    ? path.resolve(process.cwd(), '.agents')
+    : path.join(getConfigRoot(), 'plugins', 'agycraft');
+
+  try {
+    await fs.access(targetDir);
+  } catch {
+    await installUnifiedBundle(flags);
+  }
+  await writePreference(modeKey, targetDir);
+
+  const spec = MODES[modeKey];
+  console.log(`\n[OK] Active preference set to: ${spec.id} (${spec.label})`);
+  console.log(`Starter prompt for Antigravity GUI:\n  ${spec.prompt}\n`);
 }
 
 async function checkBinary(bin, args) {
@@ -205,14 +204,9 @@ async function checkBinary(bin, args) {
 }
 
 async function cmdDoctor(flags) {
-  const pluginsBase = getPluginsBase(flags);
-  let activePlugin = null;
-  try {
-    const state = JSON.parse(await fs.readFile(path.join(pluginsBase, '.agycraft-state.json'), 'utf8'));
-    activePlugin = state.activePlugin || null;
-  } catch {
-    // Optional marker written by init/mode.
-  }
+  const targetDir = flags.local
+    ? path.resolve(process.cwd(), '.agents')
+    : path.join(getConfigRoot(), 'plugins', 'agycraft');
 
   console.log('AGYCraft Diagnostics');
   console.log(`  Node.js      : ${process.version}`);
@@ -221,21 +215,23 @@ async function cmdDoctor(flags) {
   const agy = await checkBinary('agy', ['--version']);
   console.log(`  agy CLI      : ${agy.ok ? agy.out : 'not on PATH (optional for GUI install)'}`);
 
-  let installedCount = 0;
-  for (const spec of Object.values(MODES)) {
-    const dir = path.join(pluginsBase, spec.pluginDirName);
-    try {
-      const pj = JSON.parse(await fs.readFile(path.join(dir, 'plugin.json'), 'utf8'));
-      await fs.access(path.join(dir, 'rules', 'AGENTS.md'));
-      const status = pj.name === activePlugin ? 'ACTIVE' : 'standby';
-      console.log(`  Plugin       : ${pj.name} @ v${pj.version} [${status}]`);
-      installedCount++;
-    } catch {
-      // Check all three profile plugin directories.
+  try {
+    if (flags.local) {
+      await fs.access(path.join(targetDir, 'rules', 'AGYCRAFT.md'));
+      console.log(`  Workspace    : .agents installed at ${targetDir}`);
+    } else {
+      const pj = JSON.parse(await fs.readFile(path.join(targetDir, 'plugin.json'), 'utf8'));
+      await fs.access(path.join(targetDir, 'rules', 'AGENTS.md'));
+      console.log(`  Plugin       : ${pj.name} @ v${pj.version} (unified progressive disclosure)`);
     }
-  }
-  if (installedCount === 0) {
-    console.log(`  Plugin       : none installed under ${pluginsBase} (run "agycraft init")`);
+    try {
+      const state = JSON.parse(await fs.readFile(path.join(targetDir, '.agycraft-state.json'), 'utf8'));
+      console.log(`  Mode Pref    : ${state.preferredMode}`);
+    } catch {
+      console.log('  Mode Pref    : auto');
+    }
+  } catch {
+    console.log(`  Install      : not found at ${targetDir} (run "agycraft init" or copy plugins/agycraft)`);
     process.exitCode = 1;
   }
 }
@@ -252,20 +248,16 @@ async function cmdBench() {
 }
 
 function printHelp() {
-  console.log(`AGYCraft v1.0.0 -- Profiled Engineering Harness for Gemini 4 Hydrogen
+  console.log(`AGYCraft v1.1.0 -- Unified Progressive-Disclosure Harness for Gemini 4 Hydrogen
 
-Quickstart (from GitHub or clone):
-  npx -y github:init-krish/agycraft init                    Interactive mode picker
-  npx -y github:init-krish/agycraft init --mode coding      Install and activate Pure Coding
-  npx -y github:init-krish/agycraft mode ui                 Switch active mode to Pure UI
-  npx -y github:init-krish/agycraft mode hybrid --local     Switch project-local (.gemini) to Hybrid
-  npx -y github:init-krish/agycraft doctor                  Verify active profile and runtime checks
-  npx -y github:init-krish/agycraft bench                   Reproduce Scenario 1 and 3 benchmarks
+Usage:
+  agycraft init [--mode auto|coding|ui|hybrid|normal] [--local] [--yes]
+  agycraft mode <auto|coding|ui|hybrid|normal> [--local]
+  agycraft doctor [--local]
+  agycraft bench [--json|--markdown]
 
-Modes:
-  coding   ${MODES.coding.label}
-  ui       ${MODES.ui.label}
-  hybrid   ${MODES.hybrid.label}
+GUI Usage (Zero CLI required once installed):
+  Start any Antigravity prompt with: "Coding mode:", "UI mode:", "Hybrid mode:", or "Normal mode:".
 `);
 }
 

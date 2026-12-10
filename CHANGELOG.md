@@ -2,15 +2,15 @@
 
 All notable releases and empirical benchmark milestones for AGYCraft are documented here.
 
+## [1.1.0] - 2026-12-10
+
+### Changed
+- Consolidated fragmented plugin profiles into a single unified progressive-disclosure plugin (`plugins/agycraft/`) with an explicit `< 2 KB` Gemini 4 Hydrogen router (`rules/AGENTS.md`) and three on-demand skills (`coding-mode`, `ui-mode`, `hybrid-mode`) plus an instant `Normal mode` bypass.
+- Added workspace-ready `.agents/` bundle mirror (`AGYCRAFT.md` + modular skills) for zero-CLI project installation.
+- Added `INSTALL_AGENT.md` deterministic agent installation instructions to prevent benchmark/test bloat from entering user plugin folders.
+- Dropped CLI and benchmark Node requirement from `>= 22` down to `>= 18` LTS (`Promise.withResolvers` fallback in Scenario 1 grader, `fileURLToPath` in CLI tests, Node `20`/`22`/`24` CI matrix).
+
 ## [1.0.0] - 2026-12-10
 
 ### Added
-- Native Google Antigravity plugin profiles under `plugins/`:
-  - `agycraft-coding`: Specification gate, read/write invariant parity, adversarial Red-Green TDD, and fresh-context review (`3` skills, `rules/AGENTS.md`).
-  - `agycraft-ui`: Web standards guidance, static contrast and typography verification, compositor motion rules, and multi-viewport QA (`2` skills, `rules/AGENTS.md`).
-  - `agycraft-hybrid`: Three-phase engine contract seam separating state machines from browser bindings (`1` skill, `rules/AGENTS.md`).
-- Universal `skills/` export directory compatible with `npx skills add init-krish/agycraft`.
-- Safe CLI helper (`bin/agycraft.js`) providing `init`, `doctor`, and `bench` without directly mutating user `config.json`.
-- Standalone reproducible benchmark suites in `benchmarks/suites/` (`22` backend concurrency assertions + `12` hybrid dispatcher assertions) with `--json` and `--markdown` dynamic CI telemetry modes.
-- Static HTML benchmark report and printable A4 executive PDF (`reports/benchmark-report.html`, `reports/AGYCraft-Benchmark-Report.pdf`).
-- Automated GitHub Actions verification workflow (`.github/workflows/ci.yml`) and static benchmark report staging (`.github/workflows/pages.yml`).
+- Initial reproducible benchmark suites in `benchmarks/suites/` (`22` concurrency assertions + `12` hybrid assertions), Swiss-ledger HTML & PDF report generation (`reports/AGYCraft-Benchmark-Report.pdf`), and GitHub Actions + Pages staging workflows.
