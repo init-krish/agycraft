@@ -1,8 +1,8 @@
 {
   "name": "agycraft",
   "displayName": "AGYCraft",
-  "version": "1.3.0",
-  "description": "Frontier decision-tree engineering harness for Gemini 4 Hydrogen in Google Antigravity. Pairs anti-sycophancy brainstorming, VISION/SPEC/DESIGN staging gates, decoupled coding + visual critics, and sticky session modes.",
+  "version": "1.4.0",
+  "description": "Slim progressive-disclosure harness for Gemini 4 Hydrogen in Google Antigravity. Replaces rigid prompt ceremony with first-principles thinking propagation across Coding, UI, and Hybrid workflows.",
   "logo": "assets/logo.svg",
   "author": {
     "name": "Krishnan Madhuratnam",
@@ -11,8 +11,8 @@
   "homepage": "https://github.com/init-krish/agycraft",
   "repository": "https://github.com/init-krish/agycraft",
   "suggestedPrompts": [
-    "Coding mode: brainstorm alternatives, lock SPEC.md, run TDD and decoupled Cold Goldfish review",
-    "UI mode: challenge layout choices, lock VISION/DESIGN, pass impeccable + decoupled screenshot remake loop",
-    "Hybrid mode: brainstorm full architecture + UI taste -> Code Phase -> Engine Freeze -> UI + Staging Remake -> Re-test"
+    "Coding mode: derive invariants from domain contract, test edge cases first, verify fresh",
+    "UI mode: propagate design tokens from domain mood, verify modern standards, inspect 1440px & 390px captures",
+    "Hybrid mode: prove pure engine TDD first, freeze engine, craft UI + verify live renders, re-run tests"
   ]
 }

@@ -49,7 +49,6 @@ test('agycraft init installs unified progressive-disclosure bundle without mutat
     await fs.access(path.join(pluginDir, 'skills', 'ui-mode', 'references', 'unslop-critique.md'));
     await fs.access(path.join(pluginDir, 'skills', 'ui-mode', 'references', 'motion-physics.md'));
     await fs.access(path.join(pluginDir, 'skills', 'coding-mode', 'references', 'sonnet-thinking-checklist.md'));
-    await fs.access(path.join(pluginDir, 'skills', 'coding-mode', 'references', 'decision-tree-brainstorm.md'));
 
     const doc = await execFileAsync(process.execPath, [CLI_PATH, 'doctor'], {
       env: { ...process.env, AGYCRAFT_HOME: tmpHome }

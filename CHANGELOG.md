@@ -2,6 +2,13 @@
 
 All notable releases and empirical benchmark milestones for AGYCraft are documented here.
 
+## [1.4.0] - 2026-12-10
+
+### Improved (Thinking Propagation & Bloat Reduction)
+- Audited `v1.3.0` via a decoupled critic and cut total plugin rule/skill byte weight dramatically by eliminating duplicate rules, overfitted benchmark hints, and multi-subagent bottlenecks (`<= 1` critic/QA subagent per task).
+- Replaced benchmark-specific trivia in `sonnet-thinking-checklist.md` with 5 universal invariant-propagation questions and shifted `ui-mode` from rigid preset menus to domain-driven visual propagation + concrete inspect-and-fix gates.
+- Uncoupled `hybrid-mode` Stage 1 so engine TDD runs lean before any UI aesthetic discovery begins, matching Coding Arm E context discipline.
+
 ## [1.3.0] - 2026-12-10
 
 ### Added

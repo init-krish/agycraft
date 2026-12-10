@@ -1,14 +1,15 @@
-# Distilled Frontier Thinking & Boundary Checklist
+# Universal Boundary Propagation Checklist
 
-Designed to pair specification discipline with low-bloat engineering rigor:
+Ask these five questions for every stateful or concurrent module:
 
-## Pre-Edit Verification
-1. Inspect exact call sites, constructor signatures, error types, and helper modules via `read_file` / search (`sg` or `rg`) before proposing edits.
-2. Never introduce unrequested compatibility shims, extra boolean feature flags, or fallback guesses on ambiguous semantics—lock ambiguous policies cleanly inside `SPEC.md`.
-
-## High-Value Edge-Case Invariants
-- **Clock Safety:** Sample `nowMs()` at construction if `getState()` / `getSnapshot()` enforces monotonic drift; check `!Number.isFinite(now) || now < lastNow` on every public entry point (mutators and readers alike).
-- **Zero & Falsy Inputs:** Check `ttlMs === 0` vs `ttlMs <= 0` policy explicitly; test falsy cached values (`0`, `false`, `""`, `null`) using sentinel/existence checks (`Map.has`) rather than truthiness.
-- **Async Failure Isolation:** Always delete pending in-flight entries in `catch`/`finally` (including synchronous throws inside `fn()`) so failed keys never poison subsequent retries.
-- **Epoch Tokens:** Capture local `const callEpoch = this.#epoch` before `await` so slow completions from superseded epochs cannot mutate tripped/reset states.
-- **Bounded Eviction Order:** Always purge expired records *before* evicting live records, and preserve active in-flight operations when capacity is tight.
+1. **Input & Read/Write Symmetry:**
+   - Are malformed types, `NaN`/`Infinity`, empty strings, and out-of-range values rejected identically across constructors, mutators, and read/inspection helpers?
+   - If monotonic progression or state invariants apply on read methods, is initial state anchored at construction?
+2. **Zero & Falsy Validity:**
+   - Do valid zero, `false`, `""`, or `null` values survive presence checks without being swallowed by truthy (`||`, `if (val)`) fallbacks?
+3. **Sync & Async Failure Cleanup:**
+   - If an operation fails synchronously or rejects asynchronously, is transient tracking cleaned up in `catch`/`finally` so future retries never stall on stale state?
+4. **Concurrency & Epoch Isolation:**
+   - Do duplicate concurrent calls safely share or serialize work, and can slow completions from an older epoch/reset corrupt newer state?
+5. **Bounded Resource Ordering:**
+   - Under capacity limits, are expired/completed items purged before live active work, preserving non-evictable in-flight state cleanly?

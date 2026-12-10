@@ -38,9 +38,9 @@ Look for `[AGYCraft: <Mode>]` on Hydrogen's first line to verify the active mode
 
 | Goal | Exact Phrase to Tell Gemini 4 Hydrogen | What Happens Next |
 | :--- | :--- | :--- |
-| **Pure Coding Mode** | `"Switch to coding mode: build a retry queue with tests."` | Prints `[AGYCraft: Coding]`, runs Decision Tree + critical premise check + `SPEC.md` gate + Red-Green TDD + decoupled Cold Goldfish review (`0` UI bloat). |
-| **Pure GUI / UI Mode** | `"Switch to GUI mode: redesign our pricing section cleanly."` | Prints `[AGYCraft: UI]`, brainstorms `VISION`/`DESIGN` taste, applies `modern-web-guidance` + `motion-physics`, runs `impeccable detect` + decoupled screenshot remake loop on staging. |
-| **Hybrid Mode** | `"Turn on hybrid mode: build a task scheduler + UI."` | Prints `[AGYCraft: Hybrid]`, runs Stage 1 Brainstorm & Decision Tree -> Stage 2 Coding TDD + Cold Goldfish -> Stage 3 Engine Freeze + UI + Staged Visual Remake Loop -> Stage 4 Cross-Seam Verification. |
+| **Pure Coding Mode** | `"Switch to coding mode: build a retry queue with tests."` | Prints `[AGYCraft: Coding]`, propagates domain invariants cleanly through adversarial Red-Green TDD, challenges weak premises upfront, and keeps UI skills unloaded. |
+| **Pure GUI / UI Mode** | `"Switch to GUI mode: redesign our pricing section cleanly."` | Prints `[AGYCraft: UI]`, derives palette/type/motion from the domain's real use case, runs `modern-web-guidance` + static checks, and inspects `1440px`/`390px` captures to fix real defects. |
+| **Hybrid Mode** | `"Turn on hybrid mode: build a task scheduler + UI."` | Prints `[AGYCraft: Hybrid]`, runs lean Stage 1 Engine TDD first -> freezes engine in Stage 2 while running domain-propagated UI + staging QA -> re-runs engine tests in Stage 3. |
 | **Normal Mode (Off)** | `"Normal mode: summarize this diff quickly."` *(or `"Turn off AGYCraft"`)* | Prints `[AGYCraft: Normal]`, bypasses all AGYCraft skills, and answers directly. |
 
 ---

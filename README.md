@@ -66,9 +66,9 @@ Once installed, **one single plugin toggle (`AGYCraft`)** lives in Antigravity *
 
 | Mode | Exact Chat Command to Give Gemini 4 Hydrogen | What Loads into Context | Ready-to-Use Prompt Example |
 | :--- | :--- | :--- | :--- |
-| **Coding Mode** | `Coding mode:` or `Switch to coding mode` | `coding-mode` (Decision Tree + `VISION`/`SPEC` gate + parity + TDD + **Cold Goldfish** critic) | `Switch to coding mode: build an idempotent webhook retry worker.` |
-| **GUI / UI Mode** | `GUI mode:` or `Switch to UI mode` | `ui-mode` (`VISION`/`DESIGN` brainstorm + `modern-web-guidance` + `impeccable` + **decoupled `unslop` remake loop**) | `Switch to GUI mode: build a frontier-lab page with ambient canvas motion.` |
-| **Hybrid Mode** | `Hybrid mode:` or `Turn on hybrid mode` | Stage 1 Brainstorm & `VISION`/`SPEC`/`DESIGN` -> Stage 2 Coding + Critic -> Stage 3 Engine Freeze + UI + Staged Remake Loop -> Stage 4 Re-test | `Turn on hybrid mode: build a queue monitor with a tested JS engine.` |
+| **Coding Mode** | `Coding mode:` or `Switch to coding mode` | `coding-mode` + invariant propagation checklist + Red-Green TDD + optional single critic | `Switch to coding mode: build an idempotent webhook retry worker.` |
+| **GUI / UI Mode** | `GUI mode:` or `Switch to UI mode` | `ui-mode` + domain-propagated aesthetics + `modern-web-guidance` + `motion-physics` + inspect-and-fix QA | `Switch to GUI mode: build a frontier-lab page with ambient canvas motion.` |
+| **Hybrid Mode** | `Hybrid mode:` or `Turn on hybrid mode` | Stage 1 Engine TDD -> Stage 2 Engine Freeze + Domain UI & Staging QA -> Stage 3 Cross-Seam Re-test | `Turn on hybrid mode: build a queue monitor with a tested JS engine.` |
 | **Normal (Off)** | `Normal mode:` or `Turn off craft skills` | **Zero AGYCraft skills** (default Hydrogen speed) | `Turn off craft skills and explain CSS stacking contexts quickly.` |
 | **Auto (Default)** | `Auto mode:` *(or omit any mode prefix)* | Hydrogen inspects your prompt and turns ON only 1 matching skill | `Build a CLI rate limiter` *(Hydrogen auto-picks Coding Mode)* |
 
