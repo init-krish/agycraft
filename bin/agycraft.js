@@ -323,7 +323,7 @@ async function cmdBench() {
 }
 
 function printHelp() {
-  console.log(`AGYCraft v1.4.0 -- Thinking-Propagation Harness for Gemini 4 Hydrogen
+  console.log(`AGYCraft v1.6.0 -- Thinking-Propagation & Causal UI Harness for Gemini 4 Hydrogen
 
 Usage:
   agycraft init [--mode auto|coding|ui|hybrid|normal] [--local] [--yes]

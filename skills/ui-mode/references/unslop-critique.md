@@ -6,13 +6,20 @@ Attribution: Structured layer-by-layer visual critique inspired by `unslop` (Dam
 
 Capture rendered views of the live staged URL across default state, key interactive controls/modals, and narrow mobile width (`<= 1` `browser` capture pass + direct `read_file` screenshot review).
 
-## 5 Concrete Quality Checks
+## 6 Concrete Quality Checks + Executable DOM Assertions
 
-1. **Intentional Domain Craft (Not Template Boilerplate):** Confirm layout, surface polarity, and typography read as bespoke to the domain (`VISION.md` / brief) with clear visual hierarchy, deliberate font contrast, and `tabular-nums` on dynamic metrics—not default cool-slate rounded cards or unmotivated pill spam.
-2. **State & Icon Fidelity:** Verify every stateful label, icon, and meter matches runtime state synchronously (e.g. play vs. pause icons match button action, `aria-pressed` aligns, proportional meters don't lag behind instant counters).
-3. **Interactive & Container Geometry:** Check focus outlines clear surrounding borders cleanly, scroll/code boxes preserve comfortable bottom/side padding without clipping characters, and modal actions share balanced framing.
-4. **Mobile (`390x844`) Usability:** Verify `0` page-wide horizontal overflow, aligned header control rows, and visible scroll affordances or wrapping on multi-tab bars.
-5. **Contrast, Runtime & Motion Safety:** Confirm `>= 4.5:1` body/metadata contrast, `0` console/HTTP errors, compositor-only motion (`prefers-reduced-motion`), and a pause toggle when continuous background motion exists.
+Assert all 4 machine checks inside your `1440x900` & `390x844` browser pass before reviewing screenshots:
+- `document.querySelectorAll('h1').length === 1` (use `<h2>` inside `<dialog>`/drawers).
+- Primary row/timeline titles do not ellipsis-truncate (`scrollWidth <= clientWidth`) on `1440x900`.
+- Mobile `<header>` height `<= 160px` on `390x844` (use compact horizontal-scroll `tablist` pills rather than multi-row vertical pill stacking).
+- `0` page-wide horizontal overflow, `0` console/HTTP errors, and `0` `NaN`/`undefined` text after live interactions.
+
+Visual review checks:
+1. **Bespoke Visual Ambition & Typographic Hierarchy:** Confirm layout, surface polarity, `>= 2.2x` headline/body scale jump, and causal cross-filtering/hover links read as bespoke—not default blue-dark template cards.
+2. **Zero Collisions & Pluralization Glitches:** Verify SVG/chart labels never collide, code blocks scroll cleanly without clipping, and counts (`1 eval`, `0` items) read grammatically cleanly.
+3. **State & Icon Fidelity:** Verify play/pause icons, `aria-pressed`, sliders, and meters stay synchronized across tabs and viewport resizes.
+4. **Interactive & Container Geometry:** Check focus outlines clear borders cleanly, tables fit cleanly inside mobile card bounds, and modal `<dialog>` actions stay framed.
+5. **Contrast & Motion Safety:** Confirm `>= 4.5:1` contrast, compositor-only motion (`prefers-reduced-motion`), and a working pause toggle for continuous background motion.
 
 ## Action Rule
-If any concrete defect or boilerplate pattern appears on the captured screenshots, list the specific defects, fix them structurally in CSS/HTML/JS, re-run static checks, and re-capture once to verify the fix before finishing.
+Fix failed DOM assertions and concrete visual/legibility defects structurally in one targeted cleanup pass—never flatten expressive styling just to appease generic advisories—then re-verify static checks and capture once before finishing.

@@ -2,6 +2,19 @@
 
 All notable releases and empirical benchmark milestones for AGYCraft are documented here.
 
+## [1.6.0] - 2026-12-10
+
+### Improved (Phase-Boundary Epoch Isolation, Causal UI & Executable DOM QA)
+- Upgraded `coding-mode/references/sonnet-thinking-checklist.md` invariant #4 to require incrementing monotonic generation/epoch tokens across every phase boundary (`reset`, `trip`/`open`, `recovery`, `failover`, `cancel`), catching stale async probe/promise leakage missed in earlier baselines.
+- Upgraded `ui-mode/SKILL.md` to break default dark-slate SaaS reflexes cleanly (`>= 2.2x` display/body typographic scale, deliberate daylight vs charcoal surface polarity, and causal cross-highlighting across charts/tables).
+- Upgraded `ui-mode/references/unslop-critique.md` with 4 executable headless DOM assertions (`h1` count `=== 1`, zero desktop row truncation, mobile `<header>` height `<= 160px`, zero `NaN`/`undefined`).
+
+## [1.5.0] - 2026-12-10
+
+### Improved (Surgical Defect Gate & Right-Sized Hybrid Routing)
+- Updated `AGENTS.md` and `hybrid-mode/SKILL.md` so creative showcases & docs route directly to lean UI engineering instead of bloated boilerplate TDD.
+- Split `impeccable detect --json` into blocking functional defects (`0` allowed) vs stylistic advisories (`data-impeccable-ignore` permitted for intentional bold art direction).
+
 ## [1.4.0] - 2026-12-10
 
 ### Improved (Thinking Propagation & Bloat Reduction)

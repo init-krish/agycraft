@@ -22,7 +22,7 @@ Pick ONE active mode per turn (`[AGYCraft: Coding]`, `[AGYCraft: UI]`, `[AGYCraf
    - `"normal mode"`, `"plain mode"`, `"turn off agycraft"`, `"turn off craft skills"`, `"disable agycraft"`, `"pause agycraft"`, `"skip agycraft"` -> **Normal Mode**
    - `"auto mode"`, `"unlock mode"`, `"turn on agycraft"`, `"you decide"` -> clear lock and route automatically.
 3. **Sticky Continuation:** Keep using the locked chat mode (or `Configured Default Mode` if not `auto`) automatically on follow-ups.
-4. **Auto Routing:** Pure logic/API/CLI/algorithms -> **Coding** · Pages/design systems/CSS -> **UI** · Stateful engine + UI -> **Hybrid** · Simple Q&A -> **Normal**.
+4. **Auto Routing:** Pure logic/API/CLI/algorithms -> **Coding** · Visual pages, interactive showcases, filters/calculators, docs, or CSS -> **UI** (keep state clean; test non-trivial math/parsers) · Concurrency, queues, auth, billing, or complex multi-step backends + UI -> **Hybrid** · Simple Q&A -> **Normal**.
 
 ## 3. Load Strictly Required Skills
 
