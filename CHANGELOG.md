@@ -2,6 +2,11 @@
 
 All notable releases and empirical benchmark milestones for AGYCraft are documented here.
 
+## [1.1.3] - 2026-12-10
+
+### Improved
+- Added zero-latency cross-chat persistent default support (`Configured Default Mode`) in `rules/AGENTS.md` and `.agents/rules/AGYCRAFT.md` (updated cleanly via chat phrases like `"Always use hybrid mode"` or CLI `agycraft mode <mode>`).
+
 ## [1.1.2] - 2026-12-10
 
 ### Improved

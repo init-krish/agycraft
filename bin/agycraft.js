@@ -135,13 +135,27 @@ async function installUnifiedBundle(flags) {
   return { scope: 'global', targetDir: pluginDir };
 }
 
-async function writePreference(modeKey, targetDir) {
+async function writePreference(modeKey, targetDir, isLocal) {
   const statePath = path.join(targetDir, '.agycraft-state.json');
   await fs.writeFile(
     statePath,
     JSON.stringify({ preferredMode: modeKey, updatedAt: new Date().toISOString() }, null, 2) + '\n',
     'utf8'
   );
+
+  const rulePath = isLocal
+    ? path.join(targetDir, 'rules', 'AGYCRAFT.md')
+    : path.join(targetDir, 'rules', 'AGENTS.md');
+  try {
+    const content = await fs.readFile(rulePath, 'utf8');
+    const updated = content.replace(
+      /\*\*Configured Default Mode:\*\* `[a-z]+`/,
+      `**Configured Default Mode:** \`${modeKey}\``
+    );
+    await fs.writeFile(rulePath, updated, 'utf8');
+  } catch {
+    // Preserve compatibility if custom rules layout omits default marker.
+  }
 }
 
 async function cmdInit(flags) {
@@ -156,7 +170,7 @@ async function cmdInit(flags) {
   }
 
   const installed = await installUnifiedBundle(flags);
-  await writePreference(modeKey, installed.targetDir);
+  await writePreference(modeKey, installed.targetDir, Boolean(flags.local));
 
   const spec = MODES[modeKey];
   console.log(`\n[OK] AGYCraft unified plugin installed (${installed.scope})`);
@@ -187,7 +201,7 @@ async function cmdMode(positionalArg, flags) {
   } catch {
     await installUnifiedBundle(flags);
   }
-  await writePreference(modeKey, targetDir);
+  await writePreference(modeKey, targetDir, Boolean(flags.local));
 
   const spec = MODES[modeKey];
   console.log(`\n[OK] Active preference set to: ${spec.id} (${spec.label})`);

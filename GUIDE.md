@@ -29,9 +29,12 @@ Keep the AGYCraft plugin **ON**, and simply tell Gemini 4 Hydrogen in plain Engl
 
 ---
 
-## 2. Switching Between All 4 Modes in Chat (Set Once Per Chat)
+## 2. Switching Modes in Chat & Locking Across Future Chats
 
-**Sticky Session Mode:** Tell Gemini 4 Hydrogen once at the start of a thread (for example, *"Use hybrid mode for this entire chat"*), and it **stays locked in that mode for every follow-up message** until you switch (`"Switch to UI mode"`, `"Normal mode"`) or say `"Auto mode"` to return to per-message detection. Look for `[AGYCraft: <Mode>]` on Hydrogen's first line to verify the active mode:
+* **One Chat (Sticky Session):** Tell Gemini 4 Hydrogen once in a thread (*"Use hybrid mode for this chat"*), and it stays locked in that mode for every follow-up message until you switch or say `"Auto mode"`.
+* **All Future Chats (Persistent Default):** Tell Gemini 4 Hydrogen *"Remember hybrid mode for new chats"* (or `"Always use coding mode"`, `"Reset default to auto"`). It updates `Configured Default Mode` cleanly inside AGYCraft's rule file so every brand-new conversation starts in your chosen mode automatically with zero extra prompts.
+
+Look for `[AGYCraft: <Mode>]` on Hydrogen's first line to verify the active mode:
 
 | Goal | Exact Phrase to Tell Gemini 4 Hydrogen | What Happens Next |
 | :--- | :--- | :--- |

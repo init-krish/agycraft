@@ -28,12 +28,17 @@ test('agycraft init installs unified progressive-disclosure bundle without mutat
     await fs.access(path.join(pluginDir, 'skills', 'ui-mode', 'SKILL.md'));
     await fs.access(path.join(pluginDir, 'skills', 'hybrid-mode', 'SKILL.md'));
 
+    const agents = await fs.readFile(path.join(pluginDir, 'rules', 'AGENTS.md'), 'utf8');
+    assert.match(agents, /\*\*Configured Default Mode:\*\* `coding`/);
+
     await assert.rejects(() => fs.access(path.join(tmpHome, 'config.json')));
 
     const modeRes = await execFileAsync(process.execPath, [CLI_PATH, 'mode', 'ui'], {
       env: { ...process.env, AGYCRAFT_HOME: tmpHome }
     });
     assert.match(modeRes.stdout, /Active preference set to: ui/);
+    const updatedAgents = await fs.readFile(path.join(pluginDir, 'rules', 'AGENTS.md'), 'utf8');
+    assert.match(updatedAgents, /\*\*Configured Default Mode:\*\* `ui`/);
 
     const doc = await execFileAsync(process.execPath, [CLI_PATH, 'doctor'], {
       env: { ...process.env, AGYCRAFT_HOME: tmpHome }
@@ -51,6 +56,8 @@ test('agycraft --local installs workspace .agents bundle cleanly', async () => {
     await execFileAsync(process.execPath, [CLI_PATH, 'init', '--mode', 'hybrid', '--local'], { cwd: tmpProj });
     await fs.access(path.join(tmpProj, '.agents', 'rules', 'AGYCRAFT.md'));
     await fs.access(path.join(tmpProj, '.agents', 'skills', 'hybrid-mode', 'SKILL.md'));
+    const localRule = await fs.readFile(path.join(tmpProj, '.agents', 'rules', 'AGYCRAFT.md'), 'utf8');
+    assert.match(localRule, /\*\*Configured Default Mode:\*\* `hybrid`/);
 
     const doc = await execFileAsync(process.execPath, [CLI_PATH, 'doctor', '--local'], { cwd: tmpProj });
     assert.match(doc.stdout, /Workspace\s*:\s*\.agents installed/);
