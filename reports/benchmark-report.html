@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGYCraft Engineering Benchmark Report -- Gemini 4 Hydrogen</title>
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --accent: #0f766e;
+      --accent-soft: #ecfdf5;
+      --slate-bar: #94a3b8;
+      --amber-bar: #b45309;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 14px;
+      padding: 36px 24px;
+    }
+
+    .page {
+      max-width: 940px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 44px 48px;
+    }
+
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 14px;
+      max-width: 620px;
+    }
+
+    .meta-block {
+      text-align: right;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .meta-block strong {
+      color: var(--ink);
+      display: block;
+      font-size: 13px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .kpi {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: #fcfcfd;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+
+    .kpi-value.accent { color: var(--accent); }
+
+    .kpi-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    section {
+      margin-bottom: 30px;
+      break-inside: avoid;
+    }
+
+    h2 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin-bottom: 12px;
+      color: #1f2937;
+    }
+
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 4px;
+      margin-bottom: 24px;
+    }
+
+    .callout strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+      color: #064e3b;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #f9fafb;
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    tr.highlight td {
+      background: #f0fdfa;
+      font-weight: 600;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      background: #f3f4f6;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .chart-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-top: 14px;
+      background: #ffffff;
+    }
+
+    .chart-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 185px 1fr 110px;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 9px;
+      font-size: 12.5px;
+    }
+
+    .bar-track {
+      height: 16px;
+      background: #f1f5f9;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+
+    .bar-fill.base { background: var(--slate-bar); }
+    .bar-fill.teal { background: var(--accent); }
+    .bar-fill.ink { background: #1e293b; }
+    .bar-fill.amber { background: var(--amber-bar); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      background: #fcfcfd;
+    }
+
+    .card h3 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      color: #374151;
+      font-size: 13px;
+    }
+
+    .card li { margin-bottom: 4px; }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @page {
+      size: A4;
+      margin: 14mm;
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .page { border: none; padding: 0; max-width: 100%; }
+    }
+
+    @media (max-width: 720px) {
+      .kpi-grid, .two-col { grid-template-columns: 1fr 1fr; }
+      .bar-row { grid-template-columns: 120px 1fr 80px; }
+      .page { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <div class="brand-tag">AGYCraft Empirical Report · v1.0</div>
+        <h1>Harness Engineering for Gemini 4 Hydrogen</h1>
+        <p class="subtitle">Blind multi-arm benchmarks comparing Baseline prompting, Compact Frontier rules, Full Stack v1, and Profile-Isolated AGYCraft workflows inside Google Antigravity.</p>
+      </div>
+      <div class="meta-block">
+        <strong>Author: Krishnan Madhuratnam</strong>
+        <span>github.com/init-krish/agycraft</span><br>
+        <span>Model: Gemini 4 Hydrogen (Free Tier)</span><br>
+        <span>Verified: December 10, 2026</span>
+      </div>
+    </header>
+
+    <div class="callout">
+      <strong>Founder Context and Methodological Honesty</strong>
+      Built after migrating from paid frontier models (Opus 5.5 and Sonnet 5.5) onto free-tier Gemini 4 Hydrogen. AGYCraft does not claim that prompting alone replaces higher-parameter models on open-ended synthesis; it measures how isolated workflows, executable verification, and explicit ambiguity gates close everyday reliability and UI contrast defects while cutting token bloat.
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Scenario 1 Best</div>
+        <div class="kpi-value">21 / 22</div>
+        <div class="kpi-note">Arm B (585 LOC)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">AGYCraft Coding</div>
+        <div class="kpi-value accent">20 / 22</div>
+        <div class="kpi-note">403 LOC (-31% vs Arm B)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">UI Static Audit</div>
+        <div class="kpi-value accent">0 Findings</div>
+        <div class="kpi-note">H2 vs 3 defects in H1</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Profile Token Cut</div>
+        <div class="kpi-value accent">~68% Less</div>
+        <div class="kpi-note">33 KB Coding vs 106 KB Hybrid</div>
+      </div>
+    </div>
+
+    <section>
+      <h2>1. Scenario 1: Concurrent Engine and Fault Tolerance (22 Blind Tests)</h2>
+      <p>Each arm independently implemented a zero-dependency ES module exposing <code>TokenBucketLimiter</code>, <code>CircuitBreaker</code>, <code>CircuitOpenError</code>, and <code>IdempotentExecutor</code> tested against clock regression, epoch isolation, synchronous throw non-poisoning, and tight LRU bounds.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Arm</th>
+            <th>Configuration</th>
+            <th>Blind Score</th>
+            <th>Engine LOC</th>
+            <th>Transcript Bytes</th>
+            <th>Failed Assertions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Arm A</strong></td>
+            <td>Plain Baseline</td>
+            <td><code>18 / 22</code></td>
+            <td>382</td>
+            <td>24,226 B</td>
+            <td><code>04</code> input validation, <code>14</code> keys, <code>21</code> maxEntries=1 live key, <code>22</code> clock read</td>
+          </tr>
+          <tr>
+            <td><strong>Arm C</strong></td>
+            <td>Distilled Compact Prompt</td>
+            <td><code>19 / 22</code></td>
+            <td>469</td>
+            <td>33,983 B</td>
+            <td><code>14</code> keys, <code>21</code> maxEntries=1 eviction, <code>22</code> clock read</td>
+          </tr>
+          <tr>
+            <td><strong>Arm D</strong></td>
+            <td>Combined Stack v1</td>
+            <td><code>20 / 22</code></td>
+            <td>405</td>
+            <td>46,942 B</td>
+            <td><code>21</code> maxEntries=1 live in-flight eviction, <code>22</code> clock read</td>
+          </tr>
+          <tr class="highlight">
+            <td><strong>Arm E</strong></td>
+            <td>AGYCraft Coding Profile</td>
+            <td><code>20 / 22</code></td>
+            <td>403</td>
+            <td>33,302 B</td>
+            <td><code>14</code> intentional <code>ttlMs=0</code> policy in SPEC.md, <code>22</code> clock read (fixed <code>21</code>!)</td>
+          </tr>
+          <tr>
+            <td><strong>Arm B</strong></td>
+            <td>Full Stack v1</td>
+            <td><code>21 / 22</code></td>
+            <td>585</td>
+            <td>28,932 B</td>
+            <td><code>22</code> constructor clock sample (only test missed across all 5 arms)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="chart-box">
+        <div class="chart-title">Scenario 1 Comparison: Implementation Conciseness (LOC) vs Transcript Footprint</div>
+        <div class="bar-row">
+          <span>Arm A (Baseline · 18/22)</span>
+          <div class="bar-track"><div class="bar-fill base" style="width: 65%"></div></div>
+          <span>382 LOC · 24 KB</span>
+        </div>
+        <div class="bar-row">
+          <span>Arm E (AGYCraft · 20/22)</span>
+          <div class="bar-track"><div class="bar-fill teal" style="width: 69%"></div></div>
+          <span>403 LOC · 33 KB</span>
+        </div>
+        <div class="bar-row">
+          <span>Arm D (Combined · 20/22)</span>
+          <div class="bar-track"><div class="bar-fill amber" style="width: 69%"></div></div>
+          <span>405 LOC · 47 KB</span>
+        </div>
+        <div class="bar-row">
+          <span>Arm C (Prompt Only · 19/22)</span>
+          <div class="bar-track"><div class="bar-fill base" style="width: 80%"></div></div>
+          <span>469 LOC · 34 KB</span>
+        </div>
+        <div class="bar-row">
+          <span>Arm B (Legacy Stack · 21/22)</span>
+          <div class="bar-track"><div class="bar-fill ink" style="width: 100%"></div></div>
+          <span>585 LOC · 29 KB</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Scenario 3: Hybrid Full-Stack Dispatcher and Interactive UI</h2>
+      <p>Compared UI-only tooling (<code>H1</code>) against the full three-phase Hybrid harness (<code>H2</code>) across both a 12-test backend engine suite and automated visual/accessibility inspection at <code>1440x900</code> and <code>390x844</code>.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Arm</th>
+            <th>Engine Tests</th>
+            <th>Static UI Findings</th>
+            <th>Viewport QA (1440px / 390px)</th>
+            <th>Transcript Bytes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>H1 (UI Stack Only)</strong></td>
+            <td><code>11 / 12</code> (failed clock check <code>11</code>)</td>
+            <td><code>3</code> defects (<code>2.4:1</code> &amp; <code>4.4:1</code> contrast, generic font)</td>
+            <td>0 console/HTTP/overflow errors</td>
+            <td>56,858 B</td>
+          </tr>
+          <tr class="highlight">
+            <td><strong>H2 (AGYCraft Hybrid)</strong></td>
+            <td><code>9 / 12</code> (<code>rateLimitMode: 'drop'</code> spec choice)</td>
+            <td><strong><code>0</code> defects</strong></td>
+            <td>0 console/HTTP/overflow errors</td>
+            <td>105,946 B</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>3. Key Architectural Conclusions</h2>
+      <div class="two-col">
+        <div class="card">
+          <h3>Why Isolated Profiles Win</h3>
+          <ul>
+            <li>Running dedicated Coding rules keeps transcripts at <strong>33.3 KB</strong> compared to <strong>105.9 KB</strong> when full UI pipelines remain active.</li>
+            <li>Keeping Antigravity skill payloads modular (&lt;24 KB per <code>SKILL.md</code>) avoids silent platform truncation.</li>
+            <li>Separating backend engine logic from DOM layers isolates unit failures cleanly from layout QA.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Why Policy Gates Matter Most</h3>
+          <ul>
+            <li>In both Arm E (<code>ttlMs = 0</code>) and Hybrid H2 (<code>drop</code> vs <code>defer</code>), strict <code>SPEC.md</code> gates exposed unstated product assumptions before code shipped.</li>
+            <li>Static design audits eliminated contrast failures (<code>2.4:1</code> -&gt; <code>&gt;=4.5:1</code>) objectively rather than relying on visual guesswork.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Reproducibility and Native Deployment</h2>
+      <p>Repository structure supports native Antigravity plugin installation (<code>agy plugin validate --strict</code> passes with zero warnings), universal skill loading (<code>npx skills add init-krish/agycraft</code>), and local reproducible benchmarks (<code>npm run bench</code>). All live visual comparisons remain deployed at <code>pulsegrid-ui-comparison.vercel.app</code> and <code>paperdrop-ui-comparison.vercel.app</code>.</p>
+    </section>
+
+    <footer>
+      <span>AGYCraft Open-Source Benchmark Report · MIT License</span>
+      <span>github.com/init-krish/agycraft</span>
+    </footer>
+  </div>
+</body>
+</html>

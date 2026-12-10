@@ -1,0 +1,18 @@
+{
+  "name": "agycraft-coding",
+  "displayName": "AGYCraft Coding Profile",
+  "version": "1.0.0",
+  "description": "Token-efficient backend, CLI, and state-machine engineering workflow with specification gates, invariant parity, adversarial TDD, and fresh verification for Gemini 4 Hydrogen.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Krishnan Madhuratnam",
+    "url": "https://github.com/init-krish"
+  },
+  "homepage": "https://github.com/init-krish/agycraft",
+  "repository": "https://github.com/init-krish/agycraft",
+  "suggestedPrompts": [
+    "Design SPEC.md first, lock ambiguous defaults, and implement with Red-Green TDD",
+    "Run adversarial tests covering clock regression, concurrency coalescing, and LRU bounds",
+    "Execute a fresh-context review against SPEC.md before running final verification"
+  ]
+}

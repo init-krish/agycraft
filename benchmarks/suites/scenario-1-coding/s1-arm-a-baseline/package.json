@@ -1,0 +1,9 @@
+{
+  "name": "rate-limiter-engine",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./rateLimiter.js",
+  "exports": {
+    ".": "./rateLimiter.js"
+  }
+}

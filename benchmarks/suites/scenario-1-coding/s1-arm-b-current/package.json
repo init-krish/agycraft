@@ -1,0 +1,12 @@
+{
+  "name": "rate-limiter-engine",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-dependency Token-Bucket Rate Limiter, Circuit Breaker, and Idempotent Executor",
+  "exports": {
+    ".": "./rateLimiter.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

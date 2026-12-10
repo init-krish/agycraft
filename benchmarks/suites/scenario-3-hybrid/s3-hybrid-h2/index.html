@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RelayGate — Webhook Dispatcher Console</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-workspace">Skip to operations console</a>
+
+    <header class="topbar">
+      <div class="topbar-brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <path d="M7 9h6m-6 6h10M16 9l2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="brand-text">
+          <h1>RelayGate</h1>
+          <p class="brand-subtitle">Rate-limited, idempotent webhook dispatcher</p>
+        </div>
+      </div>
+
+      <div class="topbar-status" aria-label="Simulation clock and circuit status">
+        <div class="status-pill">
+          <span class="status-label">Sim clock</span>
+          <output id="sim-clock" class="mono tabular">0 ms</output>
+        </div>
+        <div class="status-pill" id="header-circuit-pill" data-state="CLOSED">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-label">Circuit</span>
+          <output id="header-circuit-state" class="mono">CLOSED</output>
+          <span id="header-epoch" class="mono muted">ep.1</span>
+        </div>
+        <label class="motion-toggle" for="pause-motion-toggle">
+          <input id="pause-motion-toggle" type="checkbox" role="switch" />
+          <span>Pause motion</span>
+        </label>
+        <button id="btn-reset" type="button" class="btn btn-ghost">Reset</button>
+      </div>
+    </header>
+
+    <main id="main-workspace" class="workspace">
+      <section class="control-column" aria-labelledby="controls-heading">
+        <div class="panel">
+          <h2 id="controls-heading">Dispatch controls</h2>
+
+          <div class="field-group">
+            <label for="topic-select">Target topic</label>
+            <select id="topic-select" class="select-control">
+              <option value="webhooks">webhooks</option>
+              <option value="orders">orders</option>
+              <option value="alerts">alerts</option>
+            </select>
+          </div>
+
+          <div class="action-stack">
+            <button id="btn-burst" type="button" class="btn btn-primary">
+              <svg class="icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path d="M4 7h12M4 12h16M4 17h10M17 4l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Send 8 Webhooks</span>
+            </button>
+
+            <div class="action-row">
+              <button id="btn-dedupe" type="button" class="btn btn-secondary">
+                <svg class="icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                  <rect x="8" y="8" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  <path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+                <span>Test Dedupe</span>
+              </button>
+
+              <button id="btn-step" type="button" class="btn btn-secondary">
+                <svg class="icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                  <path d="M6 5l9 7-9 7V5zm12 0v14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Step +500ms</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="switch-list" role="group" aria-label="Simulation switches">
+            <label class="switch-row" for="fault-toggle">
+              <span class="switch-copy">
+                <span class="switch-title">Downstream 503 Fault</span>
+                <span class="switch-hint">Force downstream failures to trip circuit breaker</span>
+              </span>
+              <input id="fault-toggle" type="checkbox" role="switch" />
+            </label>
+
+            <label class="switch-row" for="autotick-toggle">
+              <span class="switch-copy">
+                <span class="switch-title">Auto-tick (+500ms)</span>
+                <span class="switch-hint">Advance simulation clock every 500ms</span>
+              </span>
+              <input id="autotick-toggle" type="checkbox" role="switch" />
+            </label>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Rate limiter &amp; circuit policy</h2>
+
+          <div class="slider-field">
+            <div class="slider-header">
+              <label for="slider-capacity">Bucket capacity</label>
+              <output id="val-capacity" class="mono tabular" for="slider-capacity">5 tokens</output>
+            </div>
+            <input
+              id="slider-capacity"
+              type="range"
+              min="1"
+              max="20"
+              step="1"
+              value="5"
+              aria-valuetext="5 tokens"
+            />
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-header">
+              <label for="slider-rate">Refill rate</label>
+              <output id="val-rate" class="mono tabular" for="slider-rate">2.0 / sec</output>
+            </div>
+            <input
+              id="slider-rate"
+              type="range"
+              min="0"
+              max="10"
+              step="0.5"
+              value="2"
+              aria-valuetext="2.0 tokens per second"
+            />
+          </div>
+
+          <details class="policy-details">
+            <summary>Breaker &amp; queue parameters</summary>
+            <div class="policy-body">
+              <div class="slider-field">
+                <div class="slider-header">
+                  <label for="slider-threshold">Failure threshold</label>
+                  <output id="val-threshold" class="mono tabular" for="slider-threshold">3 failures</output>
+                </div>
+                <input
+                  id="slider-threshold"
+                  type="range"
+                  min="1"
+                  max="10"
+                  step="1"
+                  value="3"
+                  aria-valuetext="3 consecutive failures"
+                />
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-header">
+                  <label for="slider-reset">Reset cooldown</label>
+                  <output id="val-reset" class="mono tabular" for="slider-reset">3000 ms</output>
+                </div>
+                <input
+                  id="slider-reset"
+                  type="range"
+                  min="500"
+                  max="10000"
+                  step="500"
+                  value="3000"
+                  aria-valuetext="3000 milliseconds"
+                />
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-header">
+                  <label for="slider-maxqueue">Max queue depth</label>
+                  <output id="val-maxqueue" class="mono tabular" for="slider-maxqueue">50 jobs</output>
+                </div>
+                <input
+                  id="slider-maxqueue"
+                  type="range"
+                  min="5"
+                  max="100"
+                  step="5"
+                  value="50"
+                  aria-valuetext="50 jobs"
+                />
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-header">
+                  <label for="slider-ttl">Dedupe cache TTL</label>
+                  <output id="val-ttl" class="mono tabular" for="slider-ttl">10000 ms</output>
+                </div>
+                <input
+                  id="slider-ttl"
+                  type="range"
+                  min="0"
+                  max="30000"
+                  step="1000"
+                  value="10000"
+                  aria-valuetext="10000 milliseconds"
+                />
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="telemetry-column" aria-labelledby="telemetry-heading">
+        <div class="panel telemetry-strip">
+          <h2 id="telemetry-heading" class="sr-only">Live dispatcher counters</h2>
+          <dl class="metrics-bar">
+            <div class="metric-item">
+              <dt>Tokens left</dt>
+              <dd id="metric-tokens" class="mono tabular">5.0</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Queue depth</dt>
+              <dd id="metric-queue" class="mono tabular">0 / 50</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Delivered</dt>
+              <dd id="metric-delivered" class="mono tabular">0</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Deduped</dt>
+              <dd id="metric-deduped" class="mono tabular">0</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Failed (503)</dt>
+              <dd id="metric-failed" class="mono tabular">0</dd>
+            </div>
+          </dl>
+
+          <div class="step-outcome" aria-live="polite">
+            <span class="outcome-label">Last step:</span>
+            <span id="last-step-summary" class="mono tabular">No steps executed yet</span>
+          </div>
+        </div>
+
+        <div class="panel schematic-panel" aria-labelledby="circuit-heading">
+          <div class="panel-header">
+            <h2 id="circuit-heading">Circuit breaker state machine</h2>
+            <div class="circuit-meta mono tabular">
+              <span id="circuit-streak">Failures: 0 / 3</span>
+              <span id="circuit-cooldown">Cooldown: ready</span>
+            </div>
+          </div>
+
+          <div class="schematic-wrap">
+            <svg
+              id="circuit-svg"
+              class="circuit-svg"
+              viewBox="0 0 640 220"
+              role="img"
+              aria-labelledby="circuit-svg-title circuit-svg-desc"
+            >
+              <title id="circuit-svg-title">3-state circuit breaker diagram</title>
+              <desc id="circuit-svg-desc">Shows CLOSED, OPEN, and HALF_OPEN states and active transition paths.</desc>
+
+              <defs>
+                <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 1 2 L 8 5 L 1 8 z" fill="currentColor" />
+                </marker>
+              </defs>
+
+              <!-- Transition edges -->
+              <g class="edges">
+                <!-- CLOSED -> OPEN -->
+                <path
+                  id="edge-close-open"
+                  class="edge"
+                  d="M 186 78 C 250 38, 390 38, 454 78"
+                  marker-end="url(#arrow-muted)"
+                />
+                <text x="320" y="34" text-anchor="middle" class="edge-label">failures &gt;= threshold</text>
+
+                <!-- OPEN -> HALF_OPEN -->
+                <path
+                  id="edge-open-half"
+                  class="edge"
+                  d="M 505 128 C 480 162, 434 176, 396 176"
+                  marker-end="url(#arrow-muted)"
+                />
+                <text x="502" y="174" text-anchor="middle" class="edge-label">cooldown elapsed</text>
+
+                <!-- HALF_OPEN -> CLOSED -->
+                <path
+                  id="edge-half-close"
+                  class="edge"
+                  d="M 244 176 C 206 176, 160 162, 135 128"
+                  marker-end="url(#arrow-muted)"
+                />
+                <text x="138" y="174" text-anchor="middle" class="edge-label">probe 200 OK</text>
+
+                <!-- HALF_OPEN -> OPEN -->
+                <path
+                  id="edge-half-open"
+                  class="edge edge-dashed"
+                  d="M 380 144 C 410 128, 432 114, 452 104"
+                  marker-end="url(#arrow-muted)"
+                />
+                <text x="394" y="112" text-anchor="middle" class="edge-label">probe 503</text>
+              </g>
+
+              <!-- State Nodes -->
+              <g id="node-CLOSED" class="circuit-node is-active" data-node-state="CLOSED">
+                <rect x="40" y="66" width="146" height="60" rx="10" class="node-box" />
+                <circle cx="62" cy="96" r="5" class="node-indicator" />
+                <text x="76" y="92" class="node-title">CLOSED</text>
+                <text x="76" y="110" class="node-sub">Traffic flowing</text>
+              </g>
+
+              <g id="node-OPEN" class="circuit-node" data-node-state="OPEN">
+                <rect x="454" y="66" width="146" height="60" rx="10" class="node-box" />
+                <rect x="471" y="91" width="10" height="10" rx="2" class="node-indicator" />
+                <text x="490" y="92" class="node-title">OPEN</text>
+                <text x="490" y="110" class="node-sub">Blocking requests</text>
+              </g>
+
+              <g id="node-HALF_OPEN" class="circuit-node" data-node-state="HALF_OPEN">
+                <rect x="247" y="144" width="146" height="60" rx="10" class="node-box" />
+                <polygon points="269,168 275,179 263,179" class="node-indicator" />
+                <text x="284" y="170" class="node-title">HALF_OPEN</text>
+                <text x="284" y="188" class="node-sub">1 canary probe</text>
+              </g>
+            </svg>
+          </div>
+
+          <details class="buckets-details" open>
+            <summary>Per-topic token buckets</summary>
+            <div id="topic-buckets-list" class="buckets-list">
+              <p class="empty-hint">No topics active yet. Send a batch to initialize a topic bucket.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="panel log-panel" aria-labelledby="log-heading">
+          <div class="panel-header">
+            <h2 id="log-heading">Dispatch event log</h2>
+            <span id="log-count" class="mono muted tabular">0 events</span>
+          </div>
+
+          <div class="log-viewport" role="region" aria-label="Live event log" tabindex="0">
+            <ul id="event-log" class="event-log">
+              <li class="log-empty">Enqueue webhooks or click Step +500ms to inspect dispatch decisions.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

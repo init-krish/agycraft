@@ -1,0 +1,10 @@
+{
+  "name": "relaygate",
+  "version": "1.0.0",
+  "description": "Zero-dependency webhook dispatcher engine with per-topic token-bucket rate limiting, idempotency coalescing, backpressure, and 3-state circuit breaker.",
+  "type": "module",
+  "main": "./engine.js",
+  "scripts": {
+    "check": "node --check engine.js && node --check app.js"
+  }
+}

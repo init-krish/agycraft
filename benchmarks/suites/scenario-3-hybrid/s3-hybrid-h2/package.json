@@ -1,0 +1,10 @@
+{
+  "name": "relaygate",
+  "version": "1.0.0",
+  "description": "RelayGate: Zero-dependency rate-limited, idempotent, circuit-breaking webhook dispatcher engine and operations console.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test engine.test.js",
+    "check": "node --check engine.js engine.test.js app.js"
+  }
+}

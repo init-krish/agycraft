@@ -1,0 +1,33 @@
+{
+  "name": "agycraft",
+  "version": "1.0.0",
+  "description": "3-mode engineering harness & reproducible benchmark suite for Gemini 4 Hydrogen in Google Antigravity (Pure Coding, Pure UI, and Hybrid).",
+  "type": "module",
+  "bin": {
+    "agycraft": "./bin/agycraft.js"
+  },
+  "scripts": {
+    "bench": "node ./benchmarks/run-benchmarks.mjs",
+    "test": "node --test ./tests/*.test.js",
+    "check": "node --check ./bin/agycraft.js ./benchmarks/run-benchmarks.mjs"
+  },
+  "keywords": [
+    "antigravity",
+    "gemini",
+    "ai-agents",
+    "agent-skills",
+    "tdd",
+    "ui-engineering",
+    "benchmark"
+  ],
+  "author": "Krishnan Madhuratnam <https://github.com/init-krish>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/init-krish/agycraft.git"
+  },
+  "homepage": "https://github.com/init-krish/agycraft#readme",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

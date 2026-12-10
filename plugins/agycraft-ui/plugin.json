@@ -1,0 +1,18 @@
+{
+  "name": "agycraft-ui",
+  "displayName": "AGYCraft UI Profile",
+  "version": "1.0.0",
+  "description": "Design-system engineering workflow pairing modern web standards, deterministic contrast and typography checks, compositor-only motion physics, and multi-viewport visual QA.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Krishnan Madhuratnam",
+    "url": "https://github.com/init-krish"
+  },
+  "homepage": "https://github.com/init-krish/agycraft",
+  "repository": "https://github.com/init-krish/agycraft",
+  "suggestedPrompts": [
+    "Establish explicit design-system tokens and contrast floors before writing UI code",
+    "Audit the interface with static checks and inspect desktop 1440px and mobile 390px views",
+    "Refine interactive motion to compositor-only transforms with reduced-motion controls"
+  ]
+}

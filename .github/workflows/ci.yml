@@ -1,0 +1,54 @@
+name: CI and Dynamic Benchmarks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-benchmark:
+    name: Verify (${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [20, 22]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Syntax checks
+        run: npm run check
+
+      - name: Unit and CLI integration tests
+        run: npm test
+
+      - name: Run standalone benchmark suite
+        run: npm run bench
+
+      - name: Publish dynamic benchmark summary
+        if: matrix.node-version == 22
+        run: |
+          npm run bench -- --json > benchmark-results.json
+          npm run bench -- --markdown >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload benchmark artifacts
+        if: matrix.node-version == 22
+        uses: actions/upload-artifact@v4
+        with:
+          name: agycraft-benchmark-artifacts
+          path: |
+            benchmark-results.json
+            reports/AGYCraft-Benchmark-Report.pdf
+            reports/benchmark-report.html
