@@ -59,7 +59,7 @@ npx -y github:init-krish/agycraft init
 
 ## Switching Modes & Turning Skills On/Off
 
-Once installed, **one single plugin toggle (`AGYCraft`)** lives in Antigravity **Customizations -> Plugins** (flip it ON/OFF live anytime with no restart). Keep `AGYCraft` **ON** and tell Gemini 4 Hydrogen directly in chat when to load craft skills, switch modes, or turn them OFF:
+Once installed, **one single plugin toggle (`AGYCraft`)** lives in Antigravity **Customizations -> Plugins** (flip it ON/OFF live anytime with no restart). Tell Gemini 4 Hydrogen **once per chat** which mode you want (for example, `"Use hybrid mode for this chat"`), and it **stays locked for the entire conversation** until you switch modes or say `"Auto mode"`:
 
 | Mode | Exact Chat Command to Give Gemini 4 Hydrogen | What Loads into Context | Ready-to-Use Prompt Example |
 | :--- | :--- | :--- | :--- |

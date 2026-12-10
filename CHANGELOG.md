@@ -2,6 +2,11 @@
 
 All notable releases and empirical benchmark milestones for AGYCraft are documented here.
 
+## [1.1.2] - 2026-12-10
+
+### Improved
+- Added session-sticky mode persistence to `rules/AGENTS.md` (and `.agents/rules/AGYCRAFT.md`) so declaring a mode once keeps it active across the entire conversation until switched or unlocked via `"Auto mode"`.
+
 ## [1.1.1] - 2026-12-10
 
 ### Improved

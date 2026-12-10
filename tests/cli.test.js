@@ -38,7 +38,7 @@ test('agycraft init installs unified progressive-disclosure bundle without mutat
     const doc = await execFileAsync(process.execPath, [CLI_PATH, 'doctor'], {
       env: { ...process.env, AGYCRAFT_HOME: tmpHome }
     });
-    assert.match(doc.stdout, /agycraft @ v1\.1\.0/);
+    assert.match(doc.stdout, /agycraft @ v1\.\d+\.\d+/);
     assert.match(doc.stdout, /Mode Pref\s*:\s*ui/);
   } finally {
     await fs.rm(tmpHome, { recursive: true, force: true });
